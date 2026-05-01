@@ -1,0 +1,64 @@
+name: Deploy Campaign Tracker
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build & Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pillow requests 2>/dev/null || true
+
+      - name: Regenerate landing pages
+        run: |
+          cd tracker
+          python render-landing.py 2>/dev/null || echo "render-landing skipped (missing deps)"
+          python render-artifact.py 2>/dev/null || echo "render-artifact skipped (missing deps)"
+
+      - name: Prepare site
+        run: |
+          mkdir -p _site
+          # Copy landing page (main tracker)
+          cp -r tracker/landing/* _site/
+          # Copy the interactive codex to the site root as /codex
+          mkdir -p _site/codex
+          cp spectre-codex-v2.html _site/codex/index.html
+          # Copy design system docs as /docs
+          mkdir -p _site/docs
+          cp SPECTRE-DESIGN-SYSTEM.md _site/docs/
+          cp PROMPT-TEMPLATES.md _site/docs/
+          cp 30-APPS-WIKI.md _site/docs/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
