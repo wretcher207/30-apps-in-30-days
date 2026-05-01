@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Day 08: Liminal — 30 Apps · 30 Days</title>
+<meta name="description" content="Pomodoro for the threshold-walker" />
+<link rel="canonical" href="https://wretcher-30apps.netlify.app/day-08-liminal.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Day 08: Liminal — 30 Apps · 30 Days" />
+<meta property="og:description" content="Pomodoro for the threshold-walker" />
+<meta property="og:image" content="https://wretcher-30apps.netlify.app/cards/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="675" />
+<meta property="og:url" content="https://wretcher-30apps.netlify.app/day-08-liminal.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Day 08: Liminal — 30 Apps · 30 Days" />
+<meta name="twitter:description" content="Pomodoro for the threshold-walker" />
+<meta name="twitter:image" content="https://wretcher-30apps.netlify.app/cards/og-default.png" />
+<meta name="theme-color" content="#020704" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  color-scheme: dark;
+  --background: oklch(0.12 0.015 160);
+  --foreground: oklch(0.96 0.02 145);
+  --surface: oklch(0.16 0.02 160);
+  --surface-2: oklch(0.20 0.025 160);
+  --toxic: oklch(0.88 0.28 142);
+  --toxic-fg: oklch(0.10 0.02 160);
+  --toxic-glow: oklch(0.92 0.30 140);
+  --muted-fg: oklch(0.65 0.04 150);
+  --danger: oklch(0.65 0.28 25);
+  --warning: oklch(0.82 0.22 75);
+  --border: oklch(0.28 0.04 150 / 60%);
+  --gradient-burn: linear-gradient(90deg, oklch(0.88 0.28 142) 0%, oklch(0.85 0.22 95) 50%, oklch(0.65 0.28 25) 100%);
+  --gradient-bg: radial-gradient(ellipse at top, oklch(0.18 0.05 150 / 80%), transparent 60%), radial-gradient(ellipse at bottom, oklch(0.15 0.04 160 / 60%), transparent 70%);
+  --shadow-toxic: 0 0 40px -8px oklch(0.88 0.28 142 / 60%);
+  --shadow-toxic-sm: 0 0 20px -4px oklch(0.88 0.28 142 / 50%);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--background); color: var(--foreground); font-family: 'Space Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body {
+  background-image: var(--gradient-bg);
+  background-attachment: fixed;
+  padding: 32px 18px 80px;
+  max-width: 920px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent 0, transparent 3px, oklch(0.88 0.28 142 / 2%) 3px, oklch(0.88 0.28 142 / 2%) 4px);
+  z-index: 100; mix-blend-mode: overlay;
+}
+a { color: var(--toxic); text-decoration: none; border-bottom: 1px dotted oklch(0.88 0.28 142 / 50%); }
+a:hover { color: var(--toxic-glow); border-bottom-color: var(--toxic-glow); }
+.font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+/* Animations */
+@keyframes pulse-glow {
+  0%,100% { text-shadow: 0 0 10px oklch(0.88 0.28 142 / 80%), 0 0 30px oklch(0.88 0.28 142 / 50%), 0 0 60px oklch(0.88 0.28 142 / 30%); }
+  50% { text-shadow: 0 0 20px oklch(0.92 0.30 140 / 100%), 0 0 50px oklch(0.92 0.30 140 / 70%), 0 0 100px oklch(0.92 0.30 140 / 50%); }
+}
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+@keyframes flicker { 0%,100% { opacity: 1; } 50% { opacity: 0.92; } 52% { opacity: 0.7; } 54% { opacity: 1; } }
+.animate-flicker { animation: flicker 6s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes scan-sweep { 0% { left: -10%; } 100% { left: 110%; } }
+@keyframes ping { 75%,100% { transform: scale(2); opacity: 0; } }
+
+/* Header */
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; border: none; }
+.brand:hover { text-decoration: none; }
+.ghost-chip { width: 40px; height: 40px; border-radius: 8px; border: 1px solid oklch(0.88 0.28 142 / 40%); background: oklch(0.88 0.28 142 / 10%); display: flex; align-items: center; justify-content: center; }
+.brand-name { color: var(--foreground); font-size: 16px; font-weight: 700; letter-spacing: -0.025em; line-height: 1; }
+.brand-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--toxic); margin-top: 4px; }
+.live-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid oklch(0.88 0.28 142 / 30%); background: oklch(0.16 0.02 160 / 60%); backdrop-filter: blur(8px); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted-fg); }
+.live-pill .radio { width: 8px; height: 8px; border-radius: 50%; background: var(--toxic); animation: pulse 2s infinite; }
+
+.icn { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+footer { margin-top: 40px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: oklch(0.65 0.04 150 / 70%); letter-spacing: 0.3em; text-transform: uppercase; }
+
+</style>
+</head>
+<body>
+<header class="head">
+  <a href="/" class="brand">
+    <div class="ghost-chip">
+      <svg class="icn" style="stroke:var(--toxic);width:22px;height:22px;" viewBox="0 0 24 24" stroke-width="1.5"><path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v12l3-3 2 2 3-3 3 3 2-2 3 3V10a8 8 0 0 0-8-8z"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">30 Apps · 30 Days</div>
+      <div class="brand-sub">@wretcher · spectre tracker</div>
+    </div>
+  </a>
+  <div class="live-pill"><span class="radio"></span>Live</div>
+</header>
+
+
+<section style="position:relative;overflow:hidden;border:1px solid oklch(0.88 0.28 142 / 30%);background:oklch(0.16 0.02 160 / 60%);backdrop-filter:blur(8px);border-radius:24px;padding:28px;margin-bottom:24px;">
+  <div style="display:flex;align-items:flex-start;gap:24px;flex-wrap:wrap;">
+    <div style="min-width:120px;">
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.3em;color:oklch(0.88 0.28 142 / 80%);">DAY</div>
+      <div class="animate-pulse-glow animate-flicker" style="font-size:120px;font-weight:700;line-height:0.95;color:var(--toxic);letter-spacing:-0.04em;">08</div>
+    </div>
+    <div style="flex:1;min-width:240px;">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+        <span style="font-family:JetBrains Mono,monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);font-weight:700;">· Pending</span>
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">utility</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Bolt</span>
+      </div>
+      <h1 style="font-size:56px;font-weight:700;letter-spacing:-0.025em;line-height:1.05;margin:0 0 10px;color:var(--foreground);">Liminal</h1>
+      <p style="font-size:18px;color:var(--muted-fg);font-style:italic;margin:0 0 12px;line-height:1.45;">Pomodoro for the threshold-walker</p>
+      <p style="font-family:JetBrains Mono,monospace;font-size:11px;color:var(--muted-fg);letter-spacing:0.1em;margin:0;">Timer + audio cues, fast iteration</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section style="margin-bottom:24px;">
+  <details style="background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;">
+    <summary style="font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;letter-spacing:0.2em;color:var(--toxic);cursor:pointer;list-style:none;text-transform:uppercase;">▸ Codex Prompt <span style="color:var(--muted-fg);margin-left:12px;font-weight:400;">· what built this app</span></summary>
+    <p style="font-size:13px;color:var(--muted-fg);line-height:1.55;margin:12px 0 8px;">The exact one-shot prompt template used to build this app on Bolt. Copy it, paste the Spectre DNA above it, and ship your own version.</p>
+    <button onclick="copyPrompt(this)" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);background:transparent;color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;">⎘ Copy Prompt</button>
+    <pre id="prompt-text" style="background:oklch(0.12 0.015 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:12px;padding:14px;font-family:JetBrains Mono,monospace;font-size:11px;line-height:1.65;color:var(--foreground);white-space:pre-wrap;word-break:break-word;margin:12px 0 0;max-height:480px;overflow:auto;">Build &quot;Liminal — Focus Timer&quot; using SPECTRE DESIGN DNA above. Vite + React + Tailwind v4. PWA.
+
+PAGE STRUCTURE:
+- HEADER: &quot;Liminal&quot; / &quot;THRESHOLD TIMER&quot;. Live pill PULSES when running.
+- HERO: Activity + &quot;DEEP FOCUS&quot;. Hero countdown &quot;23:14&quot; with animate-pulse-glow + animate-flicker (intensifies at &lt;5min). SVG circular progress ring around it (toxic stroke, muted track). Pills: &quot;ROUND 02 / 04&quot; + &quot;FOCUS 25m / BREAK 5m&quot;.
+- 4 ROUND DOTS row.
+- CTA-ROW: two buttons — &quot;PAUSE&quot; (toxic outline) + &quot;BANISH SESSION&quot; (danger outline).
+- TASK PILL: dim mono &quot;WRITING — Q3 ESSAY DRAFT&quot; with edit icon.
+- LIST &quot;TODAY&#x27;S CROSSINGS [03]&quot; (GhostCard pattern):
+  1. Code review — 2× completed
+  2. Writing — 1× completed, 1× active
+  3. Email triage — 0× completed
+  Skull = &quot;Release&quot;.
+- Web Audio API: gentle chime on session end.
+- Footer: &quot;Liminal v1.023 // Walk between&quot;
+
+THEMED COPY: &quot;Begin Crossing&quot;, &quot;Banish Session&quot;, &quot;Release&quot;, &quot;Today&#x27;s Crossings&quot;.</pre>
+  </details>
+</section>
+<script>
+function copyPrompt(btn) {
+  const txt = document.getElementById('prompt-text').textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✓ Copied';
+    btn.style.background = 'var(--toxic)';
+    btn.style.color = 'var(--toxic-fg)';
+    setTimeout(() => { btn.innerHTML = orig; btn.style.background = 'transparent'; btn.style.color = 'var(--toxic)'; }, 1500);
+  });
+}
+</script>
+
+
+<nav style="display:flex;justify-content:space-between;gap:12px;margin-top:32px;"><a href="/day-07-witching.html" style="flex:1;padding:14px;border:1px solid oklch(0.88 0.28 142 / 30%);border-radius:14px;background:oklch(0.16 0.02 160 / 60%);text-decoration:none;border-bottom:1px solid oklch(0.88 0.28 142 / 30%);"><div style="font-family:JetBrains Mono,monospace;font-size:9px;color:var(--muted-fg);text-transform:uppercase;letter-spacing:0.18em;">← Prev · Day 07</div><div style="font-size:15px;font-weight:600;color:var(--foreground);margin-top:4px;">Witching</div></a><a href="/day-09-crypt.html" style="flex:1;padding:14px;border:1px solid oklch(0.88 0.28 142 / 30%);border-radius:14px;background:oklch(0.16 0.02 160 / 60%);text-decoration:none;border-bottom:1px solid oklch(0.88 0.28 142 / 30%);text-align:right;"><div style="font-family:JetBrains Mono,monospace;font-size:9px;color:var(--muted-fg);text-transform:uppercase;letter-spacing:0.18em;">Next · Day 09 →</div><div style="font-size:15px;font-weight:600;color:var(--foreground);margin-top:4px;">Crypt</div></a></nav>
+
+<footer>
+  <div>30 Apps · 30 Days · <a href="/" style="border-bottom:none;">Back to Campaign</a></div>
+</footer>
+</body>
+</html>

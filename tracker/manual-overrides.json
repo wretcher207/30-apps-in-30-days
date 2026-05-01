@@ -1,0 +1,25 @@
+{
+  "_comment": "Manual overrides for apps that don't live on GitHub (Replit no-Core, Bolt, Claude Artifacts, etc.). Each entry by 'day' merges into the auto-detected state. The 'status' field forces 'done' regardless of what the GitHub fetch finds. All other fields are optional — fill in what you have.",
+  "_schema": {
+    "day": "number — the day this override applies to",
+    "status": "string — usually 'done' (forces completion); omit to defer to GitHub",
+    "repo_url": "string — e.g. Replit project URL, Bolt URL, anything clickable",
+    "repo_name": "string — display name shown on the card (e.g. 'phantom @ replit')",
+    "homepage": "string — live demo URL if separate from repo_url",
+    "language": "string — e.g. 'TypeScript', 'JavaScript' (shown as a pill)",
+    "commits": "number — manual commit count if you want one displayed",
+    "pushed_at": "string — ISO date, e.g. '2026-04-29T20:00:00Z' for 'last push' relative time",
+    "notes": "string — anything you want pinned on the card"
+  },
+  "overrides": [
+    {
+      "day": 2,
+      "status": "done",
+      "repo_url": "https://replit.com/@wretcher207",
+      "repo_name": "phantom @ replit",
+      "language": "JavaScript",
+      "pushed_at": "2026-04-29T20:00:00Z",
+      "notes": "Built on Replit (no Core account, can't auto-connect to GitHub)."
+    }
+  ]
+}

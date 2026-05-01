@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>30 Apps · 30 Days · Spectre Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+<style>
+:root {
+  color-scheme: dark;
+  --background: oklch(0.12 0.015 160);
+  --foreground: oklch(0.96 0.02 145);
+  --surface: oklch(0.16 0.02 160);
+  --surface-elevated: oklch(0.20 0.025 160);
+  --toxic: oklch(0.88 0.28 142);
+  --toxic-foreground: oklch(0.10 0.02 160);
+  --toxic-glow: oklch(0.92 0.30 140);
+  --muted-fg: oklch(0.65 0.04 150);
+  --danger: oklch(0.65 0.28 25);
+  --warning: oklch(0.82 0.22 75);
+  --border: oklch(0.28 0.04 150 / 60%);
+  --gradient-burn: linear-gradient(90deg, oklch(0.88 0.28 142) 0%, oklch(0.85 0.22 95) 50%, oklch(0.65 0.28 25) 100%);
+  --gradient-bg: radial-gradient(ellipse at top, oklch(0.18 0.05 150 / 80%), transparent 60%), radial-gradient(ellipse at bottom, oklch(0.15 0.04 160 / 60%), transparent 70%);
+  --shadow-toxic-sm: 0 0 20px -4px oklch(0.88 0.28 142 / 50%);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--background); color: var(--foreground); font-family: 'Space Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body {
+  background-image: var(--gradient-bg);
+  background-attachment: fixed;
+  padding: 24px 16px 80px;
+  max-width: 920px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent 0, transparent 3px, oklch(0.88 0.28 142 / 2%) 3px, oklch(0.88 0.28 142 / 2%) 4px);
+  z-index: 100; mix-blend-mode: overlay;
+}
+.font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.text-toxic { color: var(--toxic); }
+.text-muted { color: var(--muted-fg); }
+.text-danger { color: var(--danger); }
+.text-glow { text-shadow: 0 0 10px oklch(0.88 0.28 142 / 80%), 0 0 30px oklch(0.88 0.28 142 / 50%), 0 0 60px oklch(0.88 0.28 142 / 30%); }
+.text-glow-sm { text-shadow: 0 0 8px oklch(0.88 0.28 142 / 70%), 0 0 16px oklch(0.88 0.28 142 / 40%); }
+
+.bg-grid { background-image: linear-gradient(oklch(0.88 0.28 142 / 6%) 1px, transparent 1px), linear-gradient(90deg, oklch(0.88 0.28 142 / 6%) 1px, transparent 1px); background-size: 32px 32px; }
+
+@keyframes pulse-glow {
+  0%,100% { text-shadow: 0 0 10px oklch(0.88 0.28 142 / 80%), 0 0 30px oklch(0.88 0.28 142 / 50%), 0 0 60px oklch(0.88 0.28 142 / 30%); }
+  50% { text-shadow: 0 0 20px oklch(0.92 0.30 140 / 100%), 0 0 50px oklch(0.92 0.30 140 / 70%), 0 0 100px oklch(0.92 0.30 140 / 50%); }
+}
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+@keyframes flicker { 0%,100% { opacity: 1; } 50% { opacity: 0.92; } 52% { opacity: 0.7; } 54% { opacity: 1; } }
+.animate-flicker { animation: flicker 6s infinite; }
+@keyframes scan-sweep { 0% { left: -10%; } 100% { left: 110%; } }
+@keyframes ping { 75%,100% { transform: scale(2); opacity: 0; } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* HEADER */
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.ghost-chip { width: 40px; height: 40px; border-radius: 8px; border: 1px solid oklch(0.88 0.28 142 / 40%); background: oklch(0.88 0.28 142 / 10%); display: flex; align-items: center; justify-content: center; }
+.brand-name { font-size: 16px; font-weight: 700; letter-spacing: -0.025em; line-height: 1; }
+.brand-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--toxic); margin-top: 4px; }
+.head-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.live-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid oklch(0.88 0.28 142 / 30%); background: oklch(0.16 0.02 160 / 60%); backdrop-filter: blur(8px); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted-fg); }
+.live-pill .radio { width: 8px; height: 8px; border-radius: 50%; background: var(--toxic); animation: pulse 2s infinite; }
+.sync-pill { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted-fg); padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; }
+
+/* HERO */
+.hero { position: relative; overflow: hidden; border: 1px solid oklch(0.88 0.28 142 / 30%); background: oklch(0.16 0.02 160 / 60%); backdrop-filter: blur(8px); border-radius: 24px; padding: 28px; margin-bottom: 24px; }
+.hero .grid-bg { position: absolute; inset: 0; opacity: 0.4; pointer-events: none; }
+.hero .blur1 { position: absolute; top: -64px; left: -64px; width: 240px; height: 240px; border-radius: 50%; background: oklch(0.88 0.28 142 / 22%); filter: blur(48px); pointer-events: none; }
+.hero .blur2 { position: absolute; bottom: -80px; right: -40px; width: 200px; height: 200px; border-radius: 50%; background: oklch(0.88 0.28 142 / 18%); filter: blur(48px); pointer-events: none; }
+.hero-body { position: relative; z-index: 1; }
+.hero-label { display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.3em; color: oklch(0.88 0.28 142 / 80%); }
+.hero-num { margin-top: 14px; font-size: 88px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--toxic); }
+.hero-num .slash { font-size: 36px; vertical-align: top; color: oklch(0.88 0.28 142 / 70%); margin: 0 6px 0 4px; }
+.hero-num .total { font-family: 'JetBrains Mono', monospace; font-size: 28px; color: oklch(0.88 0.28 142 / 65%); font-weight: 400; letter-spacing: 0; }
+.hero-meta { margin-top: 16px; display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted-fg); flex-wrap: wrap; }
+.count-pill { padding: 4px 10px; border-radius: 999px; background: oklch(0.88 0.28 142 / 12%); color: var(--toxic); }
+
+.burn-wrap { margin-top: 22px; }
+.burn-head { display: flex; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 8px; }
+.burn-head .left { display: flex; align-items: center; gap: 6px; color: var(--muted-fg); }
+.burn-head .pct { font-weight: 700; color: var(--toxic); }
+.burn-bar { position: relative; height: 14px; overflow: hidden; border-radius: 999px; border: 1px solid oklch(0.88 0.28 142 / 20%); background: oklch(0.12 0.015 160 / 80%); }
+.burn-bar .grid-back { position: absolute; inset: 0; background-image: repeating-linear-gradient(90deg, transparent 0 8px, var(--toxic) 8px 9px); opacity: 0.15; }
+.burn-bar .fill { position: relative; height: 100%; border-radius: 999px; background: var(--gradient-burn); box-shadow: 0 0 16px oklch(0.88 0.28 142 / 80%), inset 0 0 8px oklch(1 0 0 / 30%); transition: width 0.7s ease-out; }
+.burn-bar .sweep { pointer-events: none; position: absolute; top: 0; bottom: 0; width: 48px; transform: skewX(-12deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); animation: scan-sweep 2.5s linear infinite; }
+
+/* NEXT-UP CALLOUT */
+.next-up { margin-top: 18px; padding: 14px; border-radius: 14px; border: 1px solid oklch(0.88 0.28 142 / 30%); background: oklch(0.20 0.025 160 / 60%); display: flex; align-items: center; gap: 14px; }
+.next-up-day { width: 52px; height: 52px; border-radius: 10px; background: oklch(0.88 0.28 142 / 12%); border: 1px solid oklch(0.88 0.28 142 / 40%); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.next-up-day .d { font-size: 20px; font-weight: 700; color: var(--toxic); line-height: 1; }
+.next-up-day .l { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.18em; color: oklch(0.88 0.28 142 / 60%); margin-top: 2px; }
+.next-up-body { flex: 1; min-width: 0; }
+.next-up-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--toxic); }
+.next-up-name { font-size: 18px; font-weight: 600; margin-top: 2px; letter-spacing: -0.01em; }
+.next-up-tag { font-size: 12px; color: var(--muted-fg); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+
+/* STATS */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 24px; }
+.stat { background: oklch(0.16 0.02 160 / 80%); border: 1px solid oklch(0.88 0.28 142 / 20%); border-radius: 14px; padding: 14px; }
+.stat-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--muted-fg); }
+.stat-value { font-size: 28px; font-weight: 700; color: var(--toxic); margin-top: 6px; line-height: 1; letter-spacing: -0.02em; }
+.stat-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted-fg); margin-top: 4px; }
+@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+/* DAY GRID */
+.day-grid-wrap { background: oklch(0.16 0.02 160 / 60%); border: 1px solid oklch(0.88 0.28 142 / 20%); border-radius: 16px; padding: 18px; margin-bottom: 24px; }
+.day-grid { display: grid; grid-template-columns: repeat(15, 1fr); gap: 6px; margin-top: 12px; }
+@media (max-width: 640px) { .day-grid { grid-template-columns: repeat(10, 1fr); } }
+.day-cell { aspect-ratio: 1; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.18s; position: relative; border: 1px solid oklch(0.88 0.28 142 / 18%); background: oklch(0.20 0.025 160 / 50%); color: var(--muted-fg); }
+.day-cell:hover { border-color: var(--toxic); transform: translateY(-1px); }
+.day-cell.done { background: var(--toxic); color: var(--toxic-foreground); border-color: var(--toxic); box-shadow: 0 0 12px -2px var(--toxic); }
+.day-cell.next { background: oklch(0.88 0.28 142 / 18%); border-color: var(--toxic); color: var(--toxic); animation: pulse 2s ease-in-out infinite; }
+.day-cell.next::before { content: ""; position: absolute; inset: -3px; border-radius: 8px; border: 1px solid var(--toxic); animation: ping 1.6s infinite; }
+
+/* CHARTS */
+.chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+@media (max-width: 640px) { .chart-row { grid-template-columns: 1fr; } }
+.chart-card { background: oklch(0.16 0.02 160 / 80%); border: 1px solid oklch(0.88 0.28 142 / 20%); border-radius: 14px; padding: 16px; }
+.chart-card h3 { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--muted-fg); margin: 0 0 12px; }
+.bar-row { margin-bottom: 10px; }
+.bar-row:last-child { margin-bottom: 0; }
+.bar-row-head { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 4px; color: var(--foreground); }
+.bar-row-head .count { color: var(--toxic); }
+.bar-track { height: 8px; border-radius: 999px; background: oklch(0.20 0.025 160); border: 1px solid oklch(0.88 0.28 142 / 15%); overflow: hidden; }
+.bar-fill { height: 100%; background: var(--gradient-burn); box-shadow: 0 0 10px var(--toxic); border-radius: 999px; transition: width 0.6s ease-out; }
+
+/* SECTIONS */
+section { margin-bottom: 28px; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--muted-fg); }
+.sec-head .right { color: var(--toxic); }
+
+/* FILTERS */
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.filter-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid oklch(0.88 0.28 142 / 30%); background: transparent; color: var(--toxic); font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; transition: all 0.16s; }
+.filter-btn:hover { border-color: var(--toxic); }
+.filter-btn.active { background: var(--toxic); color: var(--toxic-foreground); border-color: var(--toxic); }
+
+/* APP CARDS */
+.app-list { display: flex; flex-direction: column; gap: 10px; }
+.app { position: relative; overflow: hidden; background: oklch(0.16 0.02 160 / 80%); border: 1px solid oklch(0.88 0.28 142 / 20%); border-radius: 16px; padding: 16px; backdrop-filter: blur(4px); transition: all 0.2s; }
+.app::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--toxic), transparent); opacity: 0.6; }
+.app:hover { border-color: oklch(0.88 0.28 142 / 60%); }
+.app.done { border-color: oklch(0.88 0.28 142 / 50%); }
+.app.expanded { border-color: var(--toxic); box-shadow: 0 0 25px -8px var(--toxic); }
+.app.next { border-color: var(--toxic); }
+.app.next::after { content: ""; position: absolute; inset: 0; border-radius: 16px; pointer-events: none; box-shadow: 0 0 25px -10px var(--toxic); }
+.app-row { display: flex; align-items: center; gap: 14px; }
+.day-chip { position: relative; min-width: 52px; width: 52px; height: 52px; border-radius: 10px; background: oklch(0.88 0.28 142 / 10%); border: 1px solid oklch(0.88 0.28 142 / 30%); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.day-chip.done { background: var(--toxic); border-color: var(--toxic); }
+.day-chip.done .num { color: var(--toxic-foreground); }
+.day-chip.done .lbl { color: oklch(0.10 0.02 160 / 60%); }
+.day-chip.next .live-dot-out { position: absolute; top: -4px; right: -4px; width: 12px; height: 12px; }
+.day-chip.next .live-dot-out::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--toxic); opacity: 0.5; animation: ping 1.6s infinite; }
+.day-chip.next .live-dot-out::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--toxic); }
+.day-chip .num { font-size: 20px; font-weight: 700; color: var(--toxic); line-height: 1; letter-spacing: -0.02em; }
+.day-chip .lbl { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase; color: oklch(0.88 0.28 142 / 60%); margin-top: 3px; }
+.app-body { flex: 1; min-width: 0; }
+.app-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.app-title-row h3 { font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+.status-pill { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.18em; padding: 3px 8px; border-radius: 999px; font-weight: 700; }
+.status-pill.done { background: var(--toxic); color: var(--toxic-foreground); }
+.status-pill.next { background: oklch(0.88 0.28 142 / 12%); color: var(--toxic); border: 1px solid var(--toxic); }
+.status-pill.pending { background: oklch(0.20 0.025 160); color: var(--muted-fg); border: 1px solid var(--border); }
+.app-tagline { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted-fg); margin: 4px 0 8px; text-transform: uppercase; letter-spacing: 0.1em; }
+.app-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.cat-chip { padding: 2px 8px; border-radius: 999px; background: oklch(0.88 0.28 142 / 10%); color: var(--toxic); font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; }
+.builder-chip { padding: 2px 8px; border-radius: 999px; border: 1px solid oklch(0.88 0.28 142 / 30%); color: var(--toxic); font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; }
+.lang-chip { padding: 2px 8px; border-radius: 999px; background: oklch(0.20 0.025 160); color: var(--muted-fg); font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; font-weight: 600; border: 1px solid var(--border); }
+.app-desc { font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--foreground); margin: 8px 0 6px; line-height: 1.45; font-style: italic; opacity: 0.85; }
+.topic-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
+.topic-chip { padding: 2px 8px; border-radius: 4px; background: oklch(0.88 0.28 142 / 6%); color: oklch(0.88 0.28 142 / 80%); font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.05em; font-weight: 500; border: 1px solid oklch(0.88 0.28 142 / 15%); }
+
+.app-actions { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid oklch(0.88 0.28 142 / 30%); background: transparent; color: var(--toxic); font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; transition: all 0.18s; white-space: nowrap; text-decoration: none; }
+.btn:hover { border-color: var(--toxic); box-shadow: var(--shadow-toxic-sm); }
+.btn.copied { background: var(--toxic); color: var(--toxic-foreground); border-color: var(--toxic); }
+.btn-primary { background: var(--toxic); color: var(--toxic-foreground); border-color: var(--toxic); box-shadow: 0 0 30px -4px var(--toxic); }
+.btn-primary:hover { background: var(--toxic-glow); box-shadow: 0 0 50px -4px var(--toxic-glow); }
+
+.app-detail { margin-top: 12px; padding: 12px; border-radius: 10px; background: oklch(0.20 0.025 160 / 50%); border: 1px solid oklch(0.88 0.28 142 / 15%); }
+.app-detail-row { display: flex; justify-content: space-between; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 4px 0; }
+.app-detail-row .k { color: var(--muted-fg); text-transform: uppercase; letter-spacing: 0.15em; font-size: 9px; }
+.app-detail-row .v { color: var(--foreground); }
+.app-detail-row .v a { color: var(--toxic); text-decoration: none; border-bottom: 1px dotted oklch(0.88 0.28 142 / 50%); }
+
+.expanded-content { margin-top: 14px; display: none; }
+.app.expanded .expanded-content { display: block; }
+pre { background: oklch(0.12 0.015 160 / 80%); border: 1px solid oklch(0.88 0.28 142 / 20%); border-radius: 12px; padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; margin: 8px 0 0; max-height: 380px; overflow: auto; }
+
+details.dna { background: oklch(0.16 0.02 160 / 80%); border: 1px solid oklch(0.88 0.28 142 / 20%); border-radius: 16px; padding: 16px; }
+details.dna summary { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; color: var(--toxic); cursor: pointer; list-style: none; text-transform: uppercase; }
+details.dna summary::-webkit-details-marker { display: none; }
+details.dna summary::after { content: ' [+]'; }
+details.dna[open] summary::after { content: ' [−]'; }
+details.dna .summary-tag { color: var(--muted-fg); margin-left: 12px; font-weight: 400; letter-spacing: 0.15em; }
+
+footer { margin-top: 32px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: oklch(0.65 0.04 150 / 70%); letter-spacing: 0.3em; text-transform: uppercase; }
+.icn { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="brand">
+    <div class="ghost-chip">
+      <svg class="icn" style="stroke:var(--toxic);width:22px;height:22px;" viewBox="0 0 24 24" stroke-width="1.5"><path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v12l3-3 2 2 3-3 3 3 2-2 3 3V10a8 8 0 0 0-8-8z"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">30 Apps · 30 Days</div>
+      <div class="brand-sub">@wretcher · Spectre Tracker</div>
+    </div>
+  </div>
+  <div class="head-right">
+    <span class="sync-pill">Last sync · 2h ago</span>
+    <div class="live-pill"><span class="radio"></span>Live</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="bg-grid grid-bg"></div>
+  <div class="blur1"></div>
+  <div class="blur2"></div>
+  <div class="hero-body">
+    <div class="hero-label">
+      <svg class="icn" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      Campaign Progress
+    </div>
+    <div class="hero-num animate-pulse-glow animate-flicker">02<span class="slash">/</span><span class="total">30</span></div>
+    <div class="hero-meta">
+      <span class="count-pill">2 ghosts bound</span>
+      <span>Day 2 of 30</span>
+      <span>· 28 remaining</span>
+    </div>
+    <div class="burn-wrap">
+      <div class="burn-head">
+        <span class="left"><svg class="icn" style="width:12px;height:12px;color:var(--toxic);" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Burn Meter</span>
+        <span class="pct">7%</span>
+      </div>
+      <div class="burn-bar">
+        <div class="grid-back"></div>
+        <div class="fill" style="width:7%;"></div>
+        <div class="sweep"></div>
+      </div>
+    </div>
+        <div class="next-up">
+      <div class="next-up-day">
+        <div class="d">03</div>
+        <div class="l">NEXT</div>
+      </div>
+      <div class="next-up-body">
+        <div class="next-up-label">Up Next</div>
+        <div class="next-up-name">Vespers <span style="color:var(--muted-fg);font-weight:400;font-size:13px;font-family:'JetBrains Mono';">· Lovable</span></div>
+        <div class="next-up-tag">Sleep tracker for the unrested</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-label">Done</div>
+    <div class="stat-value">02</div>
+    <div class="stat-sub">of 30 total</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Commits</div>
+    <div class="stat-value">6</div>
+    <div class="stat-sub">across all apps</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Languages</div>
+    <div class="stat-value">2</div>
+    <div class="stat-sub font-mono">JavaScript, TypeScript</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Streak</div>
+    <div class="stat-value">2</div>
+    <div class="stat-sub">days · keep shipping</div>
+  </div>
+</div>
+
+<!-- DAY GRID -->
+<section class="day-grid-wrap">
+  <div class="sec-head">
+    <span style="color:var(--toxic);">★ The 30-Day Ghost Map</span>
+    <span class="right">02/30</span>
+  </div>
+  <div class="day-grid" id="day-grid">
+    <div class="day-cell done" data-day="1" title="Day 1 · Ghostly · DONE">01</div><div class="day-cell done" data-day="2" title="Day 2 · Phantom · DONE">02</div><div class="day-cell next" data-day="3" title="Day 3 · Vespers · NEXT">03</div><div class="day-cell pending" data-day="4" title="Day 4 · Hollow · PENDING">04</div><div class="day-cell pending" data-day="5" title="Day 5 · Wraith · PENDING">05</div><div class="day-cell pending" data-day="6" title="Day 6 · Vapor · PENDING">06</div><div class="day-cell pending" data-day="7" title="Day 7 · Witching · PENDING">07</div><div class="day-cell pending" data-day="8" title="Day 8 · Liminal · PENDING">08</div><div class="day-cell pending" data-day="9" title="Day 9 · Crypt · PENDING">09</div><div class="day-cell pending" data-day="10" title="Day 10 · Banshee · PENDING">10</div><div class="day-cell pending" data-day="11" title="Day 11 · Hex · PENDING">11</div><div class="day-cell pending" data-day="12" title="Day 12 · Vigil · PENDING">12</div><div class="day-cell pending" data-day="13" title="Day 13 · Threshold · PENDING">13</div><div class="day-cell pending" data-day="14" title="Day 14 · Trace · PENDING">14</div><div class="day-cell pending" data-day="15" title="Day 15 · Reaper · PENDING">15</div><div class="day-cell pending" data-day="16" title="Day 16 · Ouija · PENDING">16</div><div class="day-cell pending" data-day="17" title="Day 17 · Glyph · PENDING">17</div><div class="day-cell pending" data-day="18" title="Day 18 · Possessed · PENDING">18</div><div class="day-cell pending" data-day="19" title="Day 19 · Catacomb · PENDING">19</div><div class="day-cell pending" data-day="20" title="Day 20 · Vestige · PENDING">20</div><div class="day-cell pending" data-day="21" title="Day 21 · Séance · PENDING">21</div><div class="day-cell pending" data-day="22" title="Day 22 · Whisper · PENDING">22</div><div class="day-cell pending" data-day="23" title="Day 23 · Echo · PENDING">23</div><div class="day-cell pending" data-day="24" title="Day 24 · Apparition · PENDING">24</div><div class="day-cell pending" data-day="25" title="Day 25 · Arcana · PENDING">25</div><div class="day-cell pending" data-day="26" title="Day 26 · Augur · PENDING">26</div><div class="day-cell pending" data-day="27" title="Day 27 · Haunting · PENDING">27</div><div class="day-cell pending" data-day="28" title="Day 28 · Medium · PENDING">28</div><div class="day-cell pending" data-day="29" title="Day 29 · Geist · PENDING">29</div><div class="day-cell pending" data-day="30" title="Day 30 · Requiem · PENDING">30</div>
+  </div>
+</section>
+
+<!-- BREAKDOWN CHARTS -->
+<div class="chart-row">
+  <div class="chart-card">
+    <h3>By Category</h3>
+        <div class="bar-row">
+      <div class="bar-row-head"><span>utility</span><span class="count">2/15</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:13%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-row-head"><span>game</span><span class="count">0/5</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-row-head"><span>social</span><span class="count">0/4</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-row-head"><span>ai</span><span class="count">0/4</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-row-head"><span>weird</span><span class="count">0/2</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div class="chart-card">
+    <h3>By Builder</h3>
+        <div class="bar-row">
+      <div class="bar-row-head"><span>Lovable</span><span class="count">2/8</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-row-head"><span>v0</span><span class="count">0/7</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-row-head"><span>Bolt</span><span class="count">0/7</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-row-head"><span>Replit</span><span class="count">0/8</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<section>
+  <div class="sec-head">
+    <span style="color:var(--toxic);">The Apps</span>
+    <span class="right" id="count-display">[30]</span>
+  </div>
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="all">All [30]</button><button class="filter-btn" data-filter="done">Done [02]</button><button class="filter-btn" data-filter="pending">Pending [28]</button><button class="filter-btn" data-filter="utility">Utility [15]</button><button class="filter-btn" data-filter="game">Games [05]</button><button class="filter-btn" data-filter="social">Social [04]</button><button class="filter-btn" data-filter="ai">AI [04]</button><button class="filter-btn" data-filter="weird">Weird [02]</button>
+  </div>
+  <div class="app-list" id="app-list">
+    <div class="app done" data-day="1" data-category="utility" data-status="done">
+  <div class="app-row">
+    <div class="day-chip done">
+      
+      <div class="num">01</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Ghostly</h3>
+        <span class="status-pill done">Done</span>
+      </div>
+      <div class="app-tagline">Subscription burn tracker — the genesis</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">utility</span>
+        <span class="builder-chip">Lovable</span>
+        <span class="lang-chip">TypeScript</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Day 1 — the prototype that defined the Spectre DNA</span>
+      </div>
+      
+    </div>
+  </div>
+  <div class="app-detail"><div class="app-detail-row"><span class="k">Repo</span><span class="v"><a href="https://github.com/wretcher207/ghostly-burn-tracker" target="_blank" rel="noopener">ghostly-burn-tracker</a></span></div><div class="app-detail-row"><span class="k">Language</span><span class="v">TypeScript</span></div><div class="app-detail-row"><span class="k">Commits</span><span class="v">6</span></div><div class="app-detail-row"><span class="k">Last Push</span><span class="v">3h ago</span></div></div>
+  <div class="app-actions">
+    <a class="btn btn-primary" href="https://github.com/wretcher207/ghostly-burn-tracker" target="_blank" rel="noopener">▸ Open Repo</a><button class="btn" data-toggle="1">▼ View Prompt</button><button class="btn" data-copy-full="1">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="1">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Ghostly — Subscription Tracker&quot;
+UI/UX: dark mode only. Cyber neon — deep blacks, toxic slime green accents. Hero shows a massive glowing monthly burn total front and center.
+
+Core features:
+1. &quot;Summon a Ghost&quot; button — enter name, price, frequency (monthly/yearly/weekly)
+2. Active ghost list with floating ghost icons and price per month
+3. &quot;Banish&quot; button on each that triggers a glitch-out animation before deleting
+4. Burn Meter progress bar that fills and shifts from green to red as spend climbs
+
+The secret sauce: a &quot;LifeLeak&quot; card at the bottom — calculates how much the monthly total would compound to over 12 years at 7% interest. Make it glow danger red. Make it hurt to look at.
+
+Use shadcn components and Lucide icons. Make it look like a high end fintech app built in 2039.</pre>
+  </div>
+</div><div class="app done" data-day="2" data-category="utility" data-status="done">
+  <div class="app-row">
+    <div class="day-chip done">
+      
+      <div class="num">02</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Phantom</h3>
+        <span class="status-pill done">Done</span>
+      </div>
+      <div class="app-tagline">The habits that haunt you</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">utility</span>
+        <span class="builder-chip">Lovable</span>
+        <span class="lang-chip">JavaScript</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Auth + DB + daily check-ins</span>
+      </div>
+      
+    </div>
+  </div>
+  <div class="app-detail"><div class="app-detail-row"><span class="k">Repo</span><span class="v"><a href="https://replit.com/@wretcher207" target="_blank" rel="noopener">phantom @ replit</a></span></div><div class="app-detail-row"><span class="k">Language</span><span class="v">JavaScript</span></div><div class="app-detail-row"><span class="k">Last Push</span><span class="v">1d ago</span></div><div class="app-detail-row"><span class="k">Notes</span><span class="v" style="color:var(--muted-fg);font-style:italic;">Built on Replit (no Core account, can&#x27;t auto-connect to GitHub).</span></div></div>
+  <div class="app-actions">
+    <a class="btn btn-primary" href="https://replit.com/@wretcher207" target="_blank" rel="noopener">▸ Open Repo</a><button class="btn" data-toggle="2">▼ View Prompt</button><button class="btn" data-copy-full="2">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="2">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Phantom — Habit Tracker&quot;
+UI/UX: dark mode only. Toxic slime green on deep black. Hero shows today&#x27;s habit completion percentage with a glowing Haunt Meter.
+
+Core features:
+1. &quot;Summon Habit&quot; button — enter habit name and daily target
+2. Each habit is a &quot;Haunt&quot; — daily check-in builds a streak counter
+3. &quot;Break Curse&quot; button glitch-animates on delete
+4. Haunt Meter showing today&#x27;s overall completion percentage
+
+The secret sauce: a &quot;Days Lost&quot; card — total skipped check-ins multiplied by days remaining in the year. The number should sting.
+
+Use shadcn components and Lucide icons. Make it look like a high end productivity app built in 2039.</pre>
+  </div>
+</div><div class="app next" data-day="3" data-category="utility" data-status="next">
+  <div class="app-row">
+    <div class="day-chip next">
+      <div class="live-dot-out"></div>
+      <div class="num">03</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Vespers</h3>
+        <span class="status-pill next">Up Next</span>
+      </div>
+      <div class="app-tagline">Sleep tracker for the unrested</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">utility</span>
+        <span class="builder-chip">Lovable</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Daily logs + chart + persistent storage</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="3">▼ View Prompt</button><button class="btn" data-copy-full="3">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="3">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Vespers — Sleep Tracker&quot;
+UI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows last night&#x27;s hours with a glowing Rest Meter.
+
+Core features:
+1. Log each night — time down, time up, hours auto-calculated
+2. 7-day area chart of sleep history
+3. Sleep rules (&quot;Active Vigils&quot;) like &quot;no screens after 10pm&quot; with streak counters
+4. &quot;Break Vigil&quot; to delete a rule with glitch animation
+
+The secret sauce: a &quot;Sleep Debt&quot; card — total hours under target over the last 30 days in danger red. You can&#x27;t hide from the math.
+
+Use shadcn components and Lucide icons. Make it look like a high end wellness app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="4" data-category="utility" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">04</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Hollow</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Calorie &amp; macro void tracker</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">utility</span>
+        <span class="builder-chip">Lovable</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Food DB + daily aggregates + auth</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="4">▼ View Prompt</button><button class="btn" data-copy-full="4">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="4">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Hollow — Calorie Tracker&quot;
+UI/UX: dark mode only. Toxic slime green on deep black. Hero shows today&#x27;s calorie total vs target with a Void Meter.
+
+Core features:
+1. &quot;Feed the Void&quot; button — log a meal with name and calories
+2. 3 macro rings (Protein / Carbs / Fat) using radial bar charts
+3. Each meal in a card list with a &quot;Banish&quot; button
+4. Running calorie deficit/surplus shown as a secondary hero number
+
+The secret sauce: that secondary number — are you feeding the void, or are you the void? Make it hit different depending on which way it goes.
+
+Use shadcn components and Lucide icons. Make it look like a high end health app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="5" data-category="utility" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">05</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Wraith</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Workout logger for the shadow self</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">utility</span>
+        <span class="builder-chip">Lovable</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Sets/reps/weight log + history</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="5">▼ View Prompt</button><button class="btn" data-copy-full="5">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="5">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Wraith — Workout Logger&quot;
+UI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows today&#x27;s total tonnage (total lbs lifted) with a Power Meter.
+
+Core features:
+1. &quot;Conjure Set&quot; button — log exercise, reps, and weight
+2. Muscle group pill row to tag the session (Chest / Back / Legs / Shoulders / Arms)
+3. Power Meter fills as volume builds during the session
+4. Each set in a card list with &quot;Banish Set&quot; button
+
+The secret sauce: a &quot;Weekly Volume&quot; card comparing this week&#x27;s tonnage to last week&#x27;s. Toxic green if you&#x27;re up, danger red if you&#x27;re down.
+
+Use shadcn components and Lucide icons. Make it look like a high end fitness app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="6" data-category="utility" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">06</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Vapor</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Mood tracker for misty minds</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">utility</span>
+        <span class="builder-chip">v0</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Visual chart-heavy with shadcn + Recharts</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="6">▼ View Prompt</button><button class="btn" data-copy-full="6">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="6">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Vapor — Mood Tracker&quot;
+UI/UX: dark mode only. Toxic slime green on deep black. Hero shows today&#x27;s mood as a large glowing label — HEAVY / RESTLESS / STEADY / CHARGED / CLEAR.
+
+Core features:
+1. 5-state mood selector row with emoji — selected state pulses toxic green
+2. 30-day mood line chart with toxic green stroke
+3. Recent mood entries in cards with &quot;Disperse&quot; button
+4. Running mood average and trend arrow in the hero
+
+The secret sauce: that trend arrow — is the mist lifting or thickening? One glance and you know which way you&#x27;re headed.
+
+Use shadcn components and Lucide icons. Make it look like a high end mental health app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="7" data-category="utility" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">07</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Witching</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Cycle tracker by moon phase</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">utility</span>
+        <span class="builder-chip">v0</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Calendar visualization with rich SVG</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="7">▼ View Prompt</button><button class="btn" data-copy-full="7">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="7">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Witching — Cycle Tracker&quot;
+UI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows current cycle day in a large SVG moon ring — today glows toxic, past days dim, future days faded.
+
+Core features:
+1. Symptom pill grid to log today — Cramps / Bloating / Mood Shift / Fatigue / Cravings
+2. Harvest Meter showing progress through current cycle
+3. Recent entries in cards with &quot;Uncast&quot; button and glitch animation
+4. Average cycle length calculated and displayed from logged history
+
+The secret sauce: the app learns your rhythm over time. The more you log, the better it predicts what&#x27;s coming.
+
+Use shadcn components and Lucide icons. Make it look like a high end wellness app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="8" data-category="utility" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">08</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Liminal</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Pomodoro for the threshold-walker</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">utility</span>
+        <span class="builder-chip">Bolt</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Timer + audio cues, fast iteration</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="8">▼ View Prompt</button><button class="btn" data-copy-full="8">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="8">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Liminal — Focus Timer&quot;
+UI/UX: dark mode only. Toxic slime green on deep black. Hero shows a large countdown with a circular SVG progress ring in toxic green.
+
+Core features:
+1. Config panel — focus length, break length, number of rounds
+2. &quot;Begin Crossing&quot; / &quot;Pause&quot; / &quot;End Session&quot; controls
+3. Round progress dots showing where you are in the full session
+4. Today&#x27;s completed sessions in a card list below
+
+The secret sauce: Web Audio API chime on session end — synthesized tone, no audio file needed. Timer flicker intensifies under 5 minutes. The crossing feels real.
+
+Use shadcn components and Lucide icons. Make it look like a high end productivity app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="9" data-category="utility" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">09</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Crypt</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Notes sealed in the dark</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">utility</span>
+        <span class="builder-chip">Lovable</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Auth + encrypted notes + tagging</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="9">▼ View Prompt</button><button class="btn" data-copy-full="9">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="9">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Crypt — Encrypted Notes&quot;
+UI/UX: dark mode only. Deep blacks and toxic slime green. Landing shows a notes list with a search bar: &quot;EXHUME A MEMORY...&quot;
+
+Core features:
+1. &quot;Inter a Note&quot; button — title, body, and tags
+2. Notes list in cards with tag chips below each entry
+3. Tag filter chips above the list (scrollable row)
+4. &quot;Exhume Permanently&quot; as the delete action with glitch animation
+
+The secret sauce: a Vault Meter at the bottom showing how full the crypt is. Notes are interred, not saved. The language should feel like burial throughout.
+
+Use shadcn components, Lucide icons, and Supabase for auth and encrypted storage. Make it look like a high end security app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="10" data-category="utility" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">10</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Banshee</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Reminders that scream</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">utility</span>
+        <span class="builder-chip">Bolt</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Notification + alarm sound, fast prototype</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="10">▼ View Prompt</button><button class="btn" data-copy-full="10">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="10">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Banshee — Reminder App&quot;
+UI/UX: dark mode only. Toxic slime green on deep black. Hero shows the next upcoming reminder with a live countdown as the hero number.
+
+Core features:
+1. &quot;Summon a Wail&quot; button — name, date/time, and repeat options
+2. Pending reminders in cards. Overdue rows glow danger red
+3. SVG 24-hour arc with ghost icons positioned at each reminder&#x27;s time slot
+4. &quot;Silence&quot; button on each to dismiss with glitch animation
+
+The secret sauce: overdue wail count shown in danger red in the hero. They&#x27;re screaming at you. Every minute you ignore them, they get louder.
+
+Use shadcn components, Lucide icons, and Web Notifications API. Make it look like a high end productivity app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="11" data-category="utility" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">11</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Hex</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Password vault under a curse</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">utility</span>
+        <span class="builder-chip">Lovable</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Auth + encryption + vault</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="11">▼ View Prompt</button><button class="btn" data-copy-full="11">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="11">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Hex — Password Vault&quot;
+UI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows a Curse Strength Meter — your overall password health at a glance.
+
+Core features:
+1. &quot;Forge a Sigil&quot; button — site, username, generated or custom password
+2. Per-entry strength indicator — weak sigils glow danger red, strong ones glow toxic green
+3. Search bar: &quot;DIVINE A SIGIL...&quot;
+4. &quot;Unbind&quot; to delete with glitch animation
+
+The secret sauce: the vault auto-locks after 5 minutes idle. A countdown timer ticks at the bottom. When it hits zero — locked. Time is always running out.
+
+Use shadcn components, Lucide icons, and encrypted local storage. Make it look like a high end security app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="12" data-category="utility" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">12</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Vigil</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Birthdays &amp; anniversaries — kept watch</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">utility</span>
+        <span class="builder-chip">v0</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Calendar + countdown, design-driven</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="12">▼ View Prompt</button><button class="btn" data-copy-full="12">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="12">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Vigil — Date Tracker&quot;
+UI/UX: dark mode only. Toxic slime green on deep black. Hero shows the next upcoming date with a glowing day countdown as the hero number.
+
+Core features:
+1. &quot;Keep a Watch&quot; button — name, date, type (birthday / anniversary / milestone / grief)
+2. Upcoming dates in cards sorted by days remaining
+3. Watch Meter showing where you are in the current year
+4. &quot;Stop Watching&quot; to remove with glitch animation
+
+The secret sauce: grief dates get a subtle danger tint — death anniversaries, loss milestones. Not alarming. Just honest. Some dates carry weight and the app knows it.
+
+Use shadcn components and Lucide icons. Make it look like a high end personal app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="13" data-category="utility" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">13</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Threshold</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Goal tracker — the doorway counts</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">utility</span>
+        <span class="builder-chip">v0</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Progress visualization + milestones</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="13">▼ View Prompt</button><button class="btn" data-copy-full="13">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="13">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Threshold — Goal Tracker&quot;
+UI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows your primary goal&#x27;s progress with a large number and Passage Meter.
+
+Core features:
+1. &quot;Carve a Threshold&quot; button — goal name, target value, current value, unit (miles/dollars/books/etc.)
+2. Milestone dots on each goal that lock as they&#x27;re crossed
+3. Estimated completion date calculated from current pace shown under each goal
+4. &quot;Abandon&quot; to delete with glitch animation
+
+The secret sauce: that estimated completion date. It&#x27;s either motivating or devastating depending on your pace. The app won&#x27;t lie to you.
+
+Use shadcn components and Lucide icons. Make it look like a high end productivity app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="14" data-category="utility" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">14</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Trace</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Travel trail — every footstep recorded</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">utility</span>
+        <span class="builder-chip">v0</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Map + itinerary cards</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="14">▼ View Prompt</button><button class="btn" data-copy-full="14">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="14">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Trace — Travel Itinerary&quot;
+UI/UX: dark mode only. Toxic slime green on deep black. Hero shows current trip with a Trail Meter (day X of Y) and next destination countdown.
+
+Core features:
+1. &quot;Mark a Footprint&quot; button — trip name, destination, dates
+2. Day-by-day events in cards — time, activity, notes
+3. SVG silhouette of the destination country with toxic route dots
+4. &quot;Erase&quot; to delete with glitch animation
+
+The secret sauce: &quot;Next Stop&quot; callout in the hero — upcoming destination with a countdown in days. The world is haunted and you&#x27;re moving through it.
+
+Use shadcn components and Lucide icons. Make it look like a high end travel app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="15" data-category="utility" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">15</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Reaper</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Debt payoff — collecting souls</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">utility</span>
+        <span class="builder-chip">Lovable</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Auth + amortization calc</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="15">▼ View Prompt</button><button class="btn" data-copy-full="15">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="15">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Reaper — Debt Payoff Tracker&quot;
+UI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows total debt remaining with a Harvest Meter (percentage paid off) and a debt-free date.
+
+Core features:
+1. &quot;Bind a Debt&quot; button — name, original amount, remaining balance, APR, monthly payment
+2. High-APR debts glow danger red — the reaper wants those first
+3. Debt-free estimated date calculated below the meter
+4. &quot;Release&quot; button when a debt is paid in full
+
+The secret sauce: a &quot;Total Interest This Year&quot; card in danger red with an animated counter ticking up in real time. Watch what the interest costs you every second.
+
+Use shadcn components and Lucide icons. Make it look like a high end fintech app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="16" data-category="game" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">16</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Ouija</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Decision oracle — let the spirits choose</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">game</span>
+        <span class="builder-chip">Bolt</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Animation-heavy, no backend</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="16">▼ View Prompt</button><button class="btn" data-copy-full="16">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="16">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Ouija — Decision Oracle&quot;
+UI/UX: dark mode only. Toxic slime green on deep black. Center of screen is a large SVG planchette over a faded Ouija board alphabet arc with YES / NO / FAREWELL corners.
+
+Core features:
+1. Question input: &quot;What plagues thee, mortal?&quot;
+2. &quot;Channel the Answer&quot; button — planchette animates 3-4 seconds then lands
+3. 24 possible answers ranging from cryptic to funny to genuinely unsettling — &quot;BEWARE TUESDAY.&quot; &quot;THE OLD WAYS WORK.&quot; &quot;ASK NO MORE.&quot;
+4. Recent channelings in cards with &quot;Forget&quot; to wipe with glitch animation
+
+The secret sauce: the answers themselves. Write them weird. Some should feel like actual warnings.
+
+Use shadcn components and Lucide icons. Make it look like a high end novelty app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="17" data-category="game" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">17</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Glyph</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Daily rune puzzle — decode the symbol</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">game</span>
+        <span class="builder-chip">Bolt</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Wordle-clone — pure frontend</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="17">▼ View Prompt</button><button class="btn" data-copy-full="17">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="17">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Glyph — Daily Rune Puzzle&quot;
+UI/UX: dark mode only. Deep blacks and toxic slime green. Center is a 6×5 word grid — correct position glows toxic green, wrong position glows amber, wrong letter goes dim.
+
+Core features:
+1. 5-letter word, 6 guesses. Word list is horror-themed: GHOST, CRYPT, HAUNT, GHOUL, MOURN, GRAVE, CURSE, SHADE, RAVEN, BONES, BLEED, EMBER, NIGHT
+2. QWERTY keyboard at bottom, color-coded to match
+3. Daily word is date-seeded — same word for everyone on the same day
+4. Streak counter lives in the hero
+
+The secret sauce: post-win share card generates a toxic emoji grid (🟩⬛🟨) copied to clipboard. &quot;Share the Haunting.&quot; The streak is the real game.
+
+Use shadcn components and Lucide icons. Make it look like a high end puzzle app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="18" data-category="game" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">18</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Possessed</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Idle haunted house — your spirits work for you</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">game</span>
+        <span class="builder-chip">Bolt</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Idle clicker logic, viral hook</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="18">▼ View Prompt</button><button class="btn" data-copy-full="18">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="18">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Possessed — Idle Haunted House&quot;
+UI/UX: dark mode only. Toxic slime green on deep black. Hero shows an &quot;Ectoplasm&quot; counter ticking up every second. SVG haunted house silhouette with floating ghost icons.
+
+Core features:
+1. Giant &quot;HAUNT&quot; tap button — adds ectoplasm on click with a toxic flash
+2. Ghost roster in cards — each with level, passive ecto/sec rate, and upgrade cost
+3. Locked ghost tiers show as silhouettes until unlocked
+4. Numbers in compact notation: 1.2M, 847K, never enough
+
+The secret sauce: Prestige system — rebirth resets your ghosts but multiplies the ecto rate permanently. You&#x27;ll do it again. And again.
+
+Use shadcn components and Lucide icons. Make it look like a high end idle game built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="19" data-category="game" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">19</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Catacomb</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Text adventure dungeon crawler</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">game</span>
+        <span class="builder-chip">Replit</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">AI-generated narrative via API</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="19">▼ View Prompt</button><button class="btn" data-copy-full="19">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="19">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Catacomb — Text Adventure&quot;
+UI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows the current chamber name in giant glowing font. HP, Torch, and Sanity meters below.
+
+Core features:
+1. 3-5 sentence chamber description generated by an LLM (bleak, terse, evocative — 3-5 lines max)
+2. 3-4 contextual action buttons in UPPERCASE (1-3 words): GO WEST / TAKE THE KEY / DESCEND
+3. HP, Torch, and Sanity meters that shift based on choices
+4. Collapsed inventory drawer showing collected relics
+
+The secret sauce: the dungeon is infinite — LLM generates each chamber and action buttons dynamically. No two runs are the same.
+
+Use shadcn components, Lucide icons, and OpenAI or Anthropic API. Make it look like a high end game built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="20" data-category="game" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">20</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Vestige</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Memory match — pair the apparitions</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">game</span>
+        <span class="builder-chip">v0</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Visual game with shadcn cards</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="20">▼ View Prompt</button><button class="btn" data-copy-full="20">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="20">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Vestige — Memory Match Game&quot;
+UI/UX: dark mode only. Toxic slime green on deep black. Center is a 4×6 grid of face-down cards — each back showing a dim ghost icon.
+
+Core features:
+1. 12 unique paranormal symbols to match: ghost, skull, eye, moon, candle, key, raven, scythe, hourglass, hand, cross, flame
+2. Matched pairs glow toxic green and stay revealed
+3. Hero shows match count, moves, and live timer
+4. Decay Meter fills as time passes — lower score is better
+
+The secret sauce: best-run history below the board. Your record stares at you while you play. &quot;New Summoning&quot; resets everything.
+
+Use shadcn components and Lucide icons. Make it look like a high end puzzle game built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="21" data-category="social" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">21</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Séance</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Anonymous group chat — gather the circle</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">social</span>
+        <span class="builder-chip">Replit</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Realtime backend + chat UI</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="21">▼ View Prompt</button><button class="btn" data-copy-full="21">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="21">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Séance — Anonymous Group Chat&quot;
+UI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows the active room with a Circle Meter counting down its 24-hour life.
+
+Core features:
+1. &quot;Open Circle&quot; button — create a room with a topic prompt
+2. Auto-assigned ghost handles: WRAITH-12, PHANTOM-04, ECHO-09
+3. Scrollable chat feed newest-at-bottom. Input: &quot;SPEAK TO THE CIRCLE...&quot;
+4. Present user count and a live pulsing pill in the hero
+
+The secret sauce: when the timer hits zero, the room and every message in it disappears. Forever. That&#x27;s not a bug. That&#x27;s the whole point.
+
+Use shadcn components, Lucide icons, and Supabase Realtime. Make it look like a high end social app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="22" data-category="social" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">22</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Whisper</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Anonymous confessions feed</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">social</span>
+        <span class="builder-chip">Replit</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">DB-backed feed + auth</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="22">▼ View Prompt</button><button class="btn" data-copy-full="22">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="22">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Whisper — Anonymous Confessions Feed&quot;
+UI/UX: dark mode only. Toxic slime green on deep black. Feed of anonymous confessions with auto-assigned handles: ECHO-204, VOID-17.
+
+Core features:
+1. &quot;Release a Whisper&quot; button — write modal, 280 char max
+2. Reaction row per confession: Relate / Heard / Heavy / Light (counts only, no labels)
+3. Tab row: NEW · LOUD · NEAR · MINE
+4. Skull icon to flag a confession
+
+The secret sauce: a rotating featured whisper in the hero cycles every 6 seconds. No usernames, no avatars. Just words.
+
+Use shadcn components, Lucide icons, and Supabase. Make it look like a high end social app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="23" data-category="social" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">23</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Echo</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Voice notes social — speak into the void</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">social</span>
+        <span class="builder-chip">Replit</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Audio recording + storage</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="23">▼ View Prompt</button><button class="btn" data-copy-full="23">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="23">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Echo — Voice Notes Social&quot;
+UI/UX: dark mode only. Deep blacks and toxic slime green. Giant circular record button center-screen — toxic ring, mic icon in the middle.
+
+Core features:
+1. Hold to record up to 60s — waveform visualizer reacts to mic input in real time (toxic green bars)
+2. Release to publish. Feed shows each Echo as a waveform strip + play button + duration
+3. Reaction row: play count / reverberate / echo back
+4. Skull icon to mute an echo from your feed
+
+The secret sauce: your voice, anonymous. Auto-generated handles. No text, no faces. Just voices in the void. The waveform is the only identity you get.
+
+Use shadcn components, Lucide icons, MediaRecorder API, and Supabase Storage. Make it look like a high end social app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="24" data-category="social" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">24</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Apparition</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Photo journal — fleeting visions</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">social</span>
+        <span class="builder-chip">v0</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Image grid + upload, design-driven</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="24">▼ View Prompt</button><button class="btn" data-copy-full="24">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="24">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Apparition — Photo Journal&quot;
+UI/UX: dark mode only. Toxic slime green on deep black. Landing is a 3-column masonry grid — hover reveals a dim toxic date overlay on each photo.
+
+Core features:
+1. &quot;Capture a Vision&quot; button — triggers camera or file input
+2. Filter pills above the grid: ALL · TODAY · WEEK · MONTH · YEAR
+3. Click any photo to open full detail view with date, caption, and &quot;Banish&quot; button
+4. Memory Meter showing progress toward an annual photo goal (365 photos)
+
+The secret sauce: streak counter — consecutive days you&#x27;ve captured at least one photo. Break the streak and it shows.
+
+Use shadcn components and Lucide icons. Make it look like a high end photography app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="25" data-category="ai" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">25</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Arcana</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">AI tarot reader — the cards know</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">ai</span>
+        <span class="builder-chip">Replit</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">LLM API + card draw logic</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="25">▼ View Prompt</button><button class="btn" data-copy-full="25">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="25">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Arcana — AI Tarot Reader&quot;
+UI/UX: dark mode only. Deep blacks and toxic slime green. Center shows tarot card slots that flip with a toxic flash as cards are drawn.
+
+Core features:
+1. Question input: &quot;WHAT TROUBLES THEE?&quot;
+2. Spread selector: SINGLE DRAW · 3-CARD (Past/Present/Future) · CELTIC CROSS
+3. &quot;Draw the Cards&quot; button — cards flip one by one, each with a toxic flash
+4. LLM generates a 4-6 line reading based on cards drawn and the question asked
+
+The secret sauce: every reading ends with one UPPERCASE action directive on its own line. &quot;SIT WITH THE GRIEF.&quot; or &quot;WALK AWAY TODAY.&quot; No soft landings.
+
+Use shadcn components, Lucide icons, and OpenAI or Anthropic API. Make it look like a high end mystical app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="26" data-category="ai" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">26</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Augur</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">AI horoscope — read the omens daily</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">ai</span>
+        <span class="builder-chip">Replit</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">LLM + zodiac + daily caching</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="26">▼ View Prompt</button><button class="btn" data-copy-full="26">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="26">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Augur — AI Daily Horoscope&quot;
+UI/UX: dark mode only. Toxic slime green on deep black. Hero shows your zodiac glyph large with today&#x27;s Clarity Meter below it.
+
+Core features:
+1. Zodiac sign picker — 12 glyphs in a collapsed sheet, your sign highlighted toxic
+2. &quot;Read the Omen&quot; button — LLM generates a 5-7 line reading, Bukowski-meets-horoscope tone, no platitudes
+3. Three verdict chips at the end: LOVE: __ / WORK: __ / MONEY: __
+4. The omen locks after you read it — countdown shows when the next one unlocks
+
+The secret sauce: the lock. One reading per day. Come back tomorrow. That constraint makes every word matter more.
+
+Use shadcn components, Lucide icons, and OpenAI or Anthropic API. Make it look like a high end mystical app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="27" data-category="ai" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">27</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Haunting</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">AI ghost story generator — write your own dread</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">ai</span>
+        <span class="builder-chip">Replit</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">LLM streaming + style controls</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="27">▼ View Prompt</button><button class="btn" data-copy-full="27">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="27">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Haunting — AI Ghost Story Generator&quot;
+UI/UX: dark mode only. Deep blacks and toxic slime green. Story title renders huge in glowing font before the body starts streaming.
+
+Core features:
+1. Setting selector: Victorian Manor / Midwest Farmhouse / Deep Woods / Coastal Lighthouse / Apartment 4B / Desert Motel
+2. Tone selector: Slow Dread / Cosmic Horror / Folk Horror / Domestic Uncanny / Quiet Grief
+3. Length: Short (300w) / Medium (800w) / Long (1500w)
+4. &quot;Summon the Tale&quot; button — title generates first in giant glowing font, then body streams word by word with a blinking cursor
+
+The secret sauce: the streaming. Watch the words appear like something is writing it for you in real time.
+
+Use shadcn components, Lucide icons, and a streaming LLM API. Make it look like a high end creative app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="28" data-category="ai" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">28</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Medium</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">AI dream interpreter — channel the night</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">ai</span>
+        <span class="builder-chip">Replit</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">LLM API + journal + auth</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="28">▼ View Prompt</button><button class="btn" data-copy-full="28">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="28">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Medium — AI Dream Interpreter&quot;
+UI/UX: dark mode only. Toxic slime green on deep black. Hero shows your most recent dream&#x27;s extracted symbols as glowing pill chips.
+
+Core features:
+1. Multi-line dream description input + mood-on-waking selector (HEAVY / UNSETTLED / LIGHT / NEUTRAL / BLISSFUL)
+2. &quot;Channel Last Night&quot; button — LLM returns a 4-6 line Jungian-style interpretation
+3. Extracted symbols shown as pill chips and tracked across all entries
+4. Recurring symbols list showing frequency and brief meaning over time
+
+The secret sauce: patterns surface the longer you use it. WATER appeared 12 times. TEETH appeared 6 times. The more you log, the more it knows.
+
+Use shadcn components, Lucide icons, and OpenAI or Anthropic API. Make it look like a high end wellness app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="29" data-category="weird" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">29</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Geist</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Fake EMF ghost detector — phone sensor party trick</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">weird</span>
+        <span class="builder-chip">Bolt</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Phone sensors + audio, viral</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="29">▼ View Prompt</button><button class="btn" data-copy-full="29">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="29">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Geist — Ghost Detector&quot;
+UI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows a live EMF field value bouncing in real time from the device accelerometer and gyroscope jitter.
+
+Core features:
+1. SVG semicircular gauge with a live-sweeping needle — zones: CALM / ANOMALY / MANIFESTATION
+2. &quot;EVP Mode&quot; toggle — plays synthesized whispers via Web Audio (filtered white noise + low sine warbles)
+3. 8×8 cold-spot grid with occasional random cell flashes
+4. &quot;Log Anomaly&quot; button. Skull icon to debunk and delete an entry
+
+The secret sauce: it&#x27;s 100% fake. Add a small muted disclaimer at the bottom: &quot;FOR ENTERTAINMENT ONLY.&quot; Make it as unsettling as possible anyway.
+
+Use shadcn components, Lucide icons, DeviceMotion API, and Web Audio API. Make it look like a high end paranormal app built in 2039.</pre>
+  </div>
+</div><div class="app pending" data-day="30" data-category="weird" data-status="pending">
+  <div class="app-row">
+    <div class="day-chip pending">
+      
+      <div class="num">30</div>
+      <div class="lbl">DAY</div>
+    </div>
+    <div class="app-body">
+      <div class="app-title-row">
+        <h3>Requiem</h3>
+        <span class="status-pill pending">Pending</span>
+      </div>
+      <div class="app-tagline">Tombstone &amp; epitaph generator — write your own goodbye</div>
+      
+      <div class="app-meta">
+        <span class="cat-chip">weird</span>
+        <span class="builder-chip">Bolt</span>
+        
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">Visual generator + share/export</span>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="app-actions">
+    <button class="btn" data-toggle="30">▼ View Prompt</button><button class="btn" data-copy-full="30">⎘ Copy Full Prompt</button>
+  </div>
+  <div class="expanded-content">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
+      <span>Full one-shot prompt · DNA + app spec</span>
+      <button class="btn" data-copy-layout="30">⎘ Copy Prompt</button>
+    </div>
+    <pre>Build a mobile first web app called &quot;Requiem — Epitaph Generator&quot;
+UI/UX: dark mode only. Toxic slime green on deep black. Center of the screen is a live SVG tombstone preview — rounded top, subtle crack details, symbol slot at the bottom.
+
+Core features:
+1. Inputs: name, birth year, death year (auto-fills current year +80), tone selector
+2. Tone options: Heroic / Funny / Poetic / Bitter / Loving / Absurd / Brutal Honest
+3. Optional symbol: ghost / skull / cross / heart / infinity
+4. &quot;Forge the Stone&quot; generates a 3-4 line epitaph via LLM, then: Share / Download PNG / Copy Text
+
+The secret sauce: the &quot;Brutal Honest&quot; tone. The LLM writes the epitaph you&#x27;d actually deserve. End the campaign right.
+
+Use shadcn components, Lucide icons, html2canvas, and OpenAI or Anthropic API. Make it look like a high end creative app built in 2039.</pre>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- DNA REFERENCE -->
+<section>
+  <details class="dna">
+    <summary>Master Design DNA <span class="summary-tag">· paste at top of every one-shot prompt</span></summary>
+    <p style="font-size:13px;color:var(--muted-fg);line-height:1.55;font-family:'Space Grotesk';margin:12px 0 8px;">Reverse-engineered from production code. Includes OKLCH color system, Tailwind v4 CSS-first <code style="background:oklch(0.88 0.28 142 / 10%);padding:1px 4px;border-radius:3px;color:var(--toxic);font-size:11px;font-family:'JetBrains Mono',monospace;">@theme</code> block, exact font stack, all keyframes, and the four production components verbatim.</p>
+    <button class="btn" id="copy-dna">⎘ Copy DNA</button>
+    <pre id="dna-pre"></pre>
+  </details>
+</section>
+
+<footer>
+  <div>30 Apps · 30 Days · Spectre Tracker</div>
+  <div style="margin-top:6px;color:oklch(0.65 0.04 150 / 50%);">Auto-syncs daily · Last sync 2h ago</div>
+</footer>
+
+<script>
+const STATE = {"last_synced": "2026-04-30T17:49:08.664588+00:00", "user": "wretcher207", "total": 30, "completed": 2, "apps": [{"day": 1, "name": "Ghostly", "tagline": "Subscription burn tracker — the genesis", "category": "utility", "builder": "Lovable", "why": "Day 1 — the prototype that defined the Spectre DNA", "layout": "Build a mobile first web app called \"Ghostly — Subscription Tracker\"\nUI/UX: dark mode only. Cyber neon — deep blacks, toxic slime green accents. Hero shows a massive glowing monthly burn total front and center.\n\nCore features:\n1. \"Summon a Ghost\" button — enter name, price, frequency (monthly/yearly/weekly)\n2. Active ghost list with floating ghost icons and price per month\n3. \"Banish\" button on each that triggers a glitch-out animation before deleting\n4. Burn Meter progress bar that fills and shifts from green to red as spend climbs\n\nThe secret sauce: a \"LifeLeak\" card at the bottom — calculates how much the monthly total would compound to over 12 years at 7% interest. Make it glow danger red. Make it hurt to look at.\n\nUse shadcn components and Lucide icons. Make it look like a high end fintech app built in 2039.", "status": "done", "repo_url": "https://github.com/wretcher207/ghostly-burn-tracker", "repo_name": "ghostly-burn-tracker", "homepage": null, "description": null, "language": "TypeScript", "topics": [], "pushed_at": "2026-04-30T16:42:21Z", "created_at": "2026-04-30T16:42:16Z", "commits": 6, "stars": 0}, {"day": 2, "name": "Phantom", "tagline": "The habits that haunt you", "category": "utility", "builder": "Lovable", "why": "Auth + DB + daily check-ins", "layout": "Build a mobile first web app called \"Phantom — Habit Tracker\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows today's habit completion percentage with a glowing Haunt Meter.\n\nCore features:\n1. \"Summon Habit\" button — enter habit name and daily target\n2. Each habit is a \"Haunt\" — daily check-in builds a streak counter\n3. \"Break Curse\" button glitch-animates on delete\n4. Haunt Meter showing today's overall completion percentage\n\nThe secret sauce: a \"Days Lost\" card — total skipped check-ins multiplied by days remaining in the year. The number should sting.\n\nUse shadcn components and Lucide icons. Make it look like a high end productivity app built in 2039.", "status": "done", "repo_url": "https://replit.com/@wretcher207", "repo_name": "phantom @ replit", "language": "JavaScript", "pushed_at": "2026-04-29T20:00:00Z", "notes": "Built on Replit (no Core account, can't auto-connect to GitHub)."}, {"day": 3, "name": "Vespers", "tagline": "Sleep tracker for the unrested", "category": "utility", "builder": "Lovable", "why": "Daily logs + chart + persistent storage", "layout": "Build a mobile first web app called \"Vespers — Sleep Tracker\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows last night's hours with a glowing Rest Meter.\n\nCore features:\n1. Log each night — time down, time up, hours auto-calculated\n2. 7-day area chart of sleep history\n3. Sleep rules (\"Active Vigils\") like \"no screens after 10pm\" with streak counters\n4. \"Break Vigil\" to delete a rule with glitch animation\n\nThe secret sauce: a \"Sleep Debt\" card — total hours under target over the last 30 days in danger red. You can't hide from the math.\n\nUse shadcn components and Lucide icons. Make it look like a high end wellness app built in 2039.", "status": "next"}, {"day": 4, "name": "Hollow", "tagline": "Calorie & macro void tracker", "category": "utility", "builder": "Lovable", "why": "Food DB + daily aggregates + auth", "layout": "Build a mobile first web app called \"Hollow — Calorie Tracker\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows today's calorie total vs target with a Void Meter.\n\nCore features:\n1. \"Feed the Void\" button — log a meal with name and calories\n2. 3 macro rings (Protein / Carbs / Fat) using radial bar charts\n3. Each meal in a card list with a \"Banish\" button\n4. Running calorie deficit/surplus shown as a secondary hero number\n\nThe secret sauce: that secondary number — are you feeding the void, or are you the void? Make it hit different depending on which way it goes.\n\nUse shadcn components and Lucide icons. Make it look like a high end health app built in 2039.", "status": "pending"}, {"day": 5, "name": "Wraith", "tagline": "Workout logger for the shadow self", "category": "utility", "builder": "Lovable", "why": "Sets/reps/weight log + history", "layout": "Build a mobile first web app called \"Wraith — Workout Logger\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows today's total tonnage (total lbs lifted) with a Power Meter.\n\nCore features:\n1. \"Conjure Set\" button — log exercise, reps, and weight\n2. Muscle group pill row to tag the session (Chest / Back / Legs / Shoulders / Arms)\n3. Power Meter fills as volume builds during the session\n4. Each set in a card list with \"Banish Set\" button\n\nThe secret sauce: a \"Weekly Volume\" card comparing this week's tonnage to last week's. Toxic green if you're up, danger red if you're down.\n\nUse shadcn components and Lucide icons. Make it look like a high end fitness app built in 2039.", "status": "pending"}, {"day": 6, "name": "Vapor", "tagline": "Mood tracker for misty minds", "category": "utility", "builder": "v0", "why": "Visual chart-heavy with shadcn + Recharts", "layout": "Build a mobile first web app called \"Vapor — Mood Tracker\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows today's mood as a large glowing label — HEAVY / RESTLESS / STEADY / CHARGED / CLEAR.\n\nCore features:\n1. 5-state mood selector row with emoji — selected state pulses toxic green\n2. 30-day mood line chart with toxic green stroke\n3. Recent mood entries in cards with \"Disperse\" button\n4. Running mood average and trend arrow in the hero\n\nThe secret sauce: that trend arrow — is the mist lifting or thickening? One glance and you know which way you're headed.\n\nUse shadcn components and Lucide icons. Make it look like a high end mental health app built in 2039.", "status": "pending"}, {"day": 7, "name": "Witching", "tagline": "Cycle tracker by moon phase", "category": "utility", "builder": "v0", "why": "Calendar visualization with rich SVG", "layout": "Build a mobile first web app called \"Witching — Cycle Tracker\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows current cycle day in a large SVG moon ring — today glows toxic, past days dim, future days faded.\n\nCore features:\n1. Symptom pill grid to log today — Cramps / Bloating / Mood Shift / Fatigue / Cravings\n2. Harvest Meter showing progress through current cycle\n3. Recent entries in cards with \"Uncast\" button and glitch animation\n4. Average cycle length calculated and displayed from logged history\n\nThe secret sauce: the app learns your rhythm over time. The more you log, the better it predicts what's coming.\n\nUse shadcn components and Lucide icons. Make it look like a high end wellness app built in 2039.", "status": "pending"}, {"day": 8, "name": "Liminal", "tagline": "Pomodoro for the threshold-walker", "category": "utility", "builder": "Bolt", "why": "Timer + audio cues, fast iteration", "layout": "Build a mobile first web app called \"Liminal — Focus Timer\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows a large countdown with a circular SVG progress ring in toxic green.\n\nCore features:\n1. Config panel — focus length, break length, number of rounds\n2. \"Begin Crossing\" / \"Pause\" / \"End Session\" controls\n3. Round progress dots showing where you are in the full session\n4. Today's completed sessions in a card list below\n\nThe secret sauce: Web Audio API chime on session end — synthesized tone, no audio file needed. Timer flicker intensifies under 5 minutes. The crossing feels real.\n\nUse shadcn components and Lucide icons. Make it look like a high end productivity app built in 2039.", "status": "pending"}, {"day": 9, "name": "Crypt", "tagline": "Notes sealed in the dark", "category": "utility", "builder": "Lovable", "why": "Auth + encrypted notes + tagging", "layout": "Build a mobile first web app called \"Crypt — Encrypted Notes\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Landing shows a notes list with a search bar: \"EXHUME A MEMORY...\"\n\nCore features:\n1. \"Inter a Note\" button — title, body, and tags\n2. Notes list in cards with tag chips below each entry\n3. Tag filter chips above the list (scrollable row)\n4. \"Exhume Permanently\" as the delete action with glitch animation\n\nThe secret sauce: a Vault Meter at the bottom showing how full the crypt is. Notes are interred, not saved. The language should feel like burial throughout.\n\nUse shadcn components, Lucide icons, and Supabase for auth and encrypted storage. Make it look like a high end security app built in 2039.", "status": "pending"}, {"day": 10, "name": "Banshee", "tagline": "Reminders that scream", "category": "utility", "builder": "Bolt", "why": "Notification + alarm sound, fast prototype", "layout": "Build a mobile first web app called \"Banshee — Reminder App\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows the next upcoming reminder with a live countdown as the hero number.\n\nCore features:\n1. \"Summon a Wail\" button — name, date/time, and repeat options\n2. Pending reminders in cards. Overdue rows glow danger red\n3. SVG 24-hour arc with ghost icons positioned at each reminder's time slot\n4. \"Silence\" button on each to dismiss with glitch animation\n\nThe secret sauce: overdue wail count shown in danger red in the hero. They're screaming at you. Every minute you ignore them, they get louder.\n\nUse shadcn components, Lucide icons, and Web Notifications API. Make it look like a high end productivity app built in 2039.", "status": "pending"}, {"day": 11, "name": "Hex", "tagline": "Password vault under a curse", "category": "utility", "builder": "Lovable", "why": "Auth + encryption + vault", "layout": "Build a mobile first web app called \"Hex — Password Vault\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows a Curse Strength Meter — your overall password health at a glance.\n\nCore features:\n1. \"Forge a Sigil\" button — site, username, generated or custom password\n2. Per-entry strength indicator — weak sigils glow danger red, strong ones glow toxic green\n3. Search bar: \"DIVINE A SIGIL...\"\n4. \"Unbind\" to delete with glitch animation\n\nThe secret sauce: the vault auto-locks after 5 minutes idle. A countdown timer ticks at the bottom. When it hits zero — locked. Time is always running out.\n\nUse shadcn components, Lucide icons, and encrypted local storage. Make it look like a high end security app built in 2039.", "status": "pending"}, {"day": 12, "name": "Vigil", "tagline": "Birthdays & anniversaries — kept watch", "category": "utility", "builder": "v0", "why": "Calendar + countdown, design-driven", "layout": "Build a mobile first web app called \"Vigil — Date Tracker\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows the next upcoming date with a glowing day countdown as the hero number.\n\nCore features:\n1. \"Keep a Watch\" button — name, date, type (birthday / anniversary / milestone / grief)\n2. Upcoming dates in cards sorted by days remaining\n3. Watch Meter showing where you are in the current year\n4. \"Stop Watching\" to remove with glitch animation\n\nThe secret sauce: grief dates get a subtle danger tint — death anniversaries, loss milestones. Not alarming. Just honest. Some dates carry weight and the app knows it.\n\nUse shadcn components and Lucide icons. Make it look like a high end personal app built in 2039.", "status": "pending"}, {"day": 13, "name": "Threshold", "tagline": "Goal tracker — the doorway counts", "category": "utility", "builder": "v0", "why": "Progress visualization + milestones", "layout": "Build a mobile first web app called \"Threshold — Goal Tracker\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows your primary goal's progress with a large number and Passage Meter.\n\nCore features:\n1. \"Carve a Threshold\" button — goal name, target value, current value, unit (miles/dollars/books/etc.)\n2. Milestone dots on each goal that lock as they're crossed\n3. Estimated completion date calculated from current pace shown under each goal\n4. \"Abandon\" to delete with glitch animation\n\nThe secret sauce: that estimated completion date. It's either motivating or devastating depending on your pace. The app won't lie to you.\n\nUse shadcn components and Lucide icons. Make it look like a high end productivity app built in 2039.", "status": "pending"}, {"day": 14, "name": "Trace", "tagline": "Travel trail — every footstep recorded", "category": "utility", "builder": "v0", "why": "Map + itinerary cards", "layout": "Build a mobile first web app called \"Trace — Travel Itinerary\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows current trip with a Trail Meter (day X of Y) and next destination countdown.\n\nCore features:\n1. \"Mark a Footprint\" button — trip name, destination, dates\n2. Day-by-day events in cards — time, activity, notes\n3. SVG silhouette of the destination country with toxic route dots\n4. \"Erase\" to delete with glitch animation\n\nThe secret sauce: \"Next Stop\" callout in the hero — upcoming destination with a countdown in days. The world is haunted and you're moving through it.\n\nUse shadcn components and Lucide icons. Make it look like a high end travel app built in 2039.", "status": "pending"}, {"day": 15, "name": "Reaper", "tagline": "Debt payoff — collecting souls", "category": "utility", "builder": "Lovable", "why": "Auth + amortization calc", "layout": "Build a mobile first web app called \"Reaper — Debt Payoff Tracker\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows total debt remaining with a Harvest Meter (percentage paid off) and a debt-free date.\n\nCore features:\n1. \"Bind a Debt\" button — name, original amount, remaining balance, APR, monthly payment\n2. High-APR debts glow danger red — the reaper wants those first\n3. Debt-free estimated date calculated below the meter\n4. \"Release\" button when a debt is paid in full\n\nThe secret sauce: a \"Total Interest This Year\" card in danger red with an animated counter ticking up in real time. Watch what the interest costs you every second.\n\nUse shadcn components and Lucide icons. Make it look like a high end fintech app built in 2039.", "status": "pending"}, {"day": 16, "name": "Ouija", "tagline": "Decision oracle — let the spirits choose", "category": "game", "builder": "Bolt", "why": "Animation-heavy, no backend", "layout": "Build a mobile first web app called \"Ouija — Decision Oracle\"\nUI/UX: dark mode only. Toxic slime green on deep black. Center of screen is a large SVG planchette over a faded Ouija board alphabet arc with YES / NO / FAREWELL corners.\n\nCore features:\n1. Question input: \"What plagues thee, mortal?\"\n2. \"Channel the Answer\" button — planchette animates 3-4 seconds then lands\n3. 24 possible answers ranging from cryptic to funny to genuinely unsettling — \"BEWARE TUESDAY.\" \"THE OLD WAYS WORK.\" \"ASK NO MORE.\"\n4. Recent channelings in cards with \"Forget\" to wipe with glitch animation\n\nThe secret sauce: the answers themselves. Write them weird. Some should feel like actual warnings.\n\nUse shadcn components and Lucide icons. Make it look like a high end novelty app built in 2039.", "status": "pending"}, {"day": 17, "name": "Glyph", "tagline": "Daily rune puzzle — decode the symbol", "category": "game", "builder": "Bolt", "why": "Wordle-clone — pure frontend", "layout": "Build a mobile first web app called \"Glyph — Daily Rune Puzzle\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Center is a 6×5 word grid — correct position glows toxic green, wrong position glows amber, wrong letter goes dim.\n\nCore features:\n1. 5-letter word, 6 guesses. Word list is horror-themed: GHOST, CRYPT, HAUNT, GHOUL, MOURN, GRAVE, CURSE, SHADE, RAVEN, BONES, BLEED, EMBER, NIGHT\n2. QWERTY keyboard at bottom, color-coded to match\n3. Daily word is date-seeded — same word for everyone on the same day\n4. Streak counter lives in the hero\n\nThe secret sauce: post-win share card generates a toxic emoji grid (🟩⬛🟨) copied to clipboard. \"Share the Haunting.\" The streak is the real game.\n\nUse shadcn components and Lucide icons. Make it look like a high end puzzle app built in 2039.", "status": "pending"}, {"day": 18, "name": "Possessed", "tagline": "Idle haunted house — your spirits work for you", "category": "game", "builder": "Bolt", "why": "Idle clicker logic, viral hook", "layout": "Build a mobile first web app called \"Possessed — Idle Haunted House\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows an \"Ectoplasm\" counter ticking up every second. SVG haunted house silhouette with floating ghost icons.\n\nCore features:\n1. Giant \"HAUNT\" tap button — adds ectoplasm on click with a toxic flash\n2. Ghost roster in cards — each with level, passive ecto/sec rate, and upgrade cost\n3. Locked ghost tiers show as silhouettes until unlocked\n4. Numbers in compact notation: 1.2M, 847K, never enough\n\nThe secret sauce: Prestige system — rebirth resets your ghosts but multiplies the ecto rate permanently. You'll do it again. And again.\n\nUse shadcn components and Lucide icons. Make it look like a high end idle game built in 2039.", "status": "pending"}, {"day": 19, "name": "Catacomb", "tagline": "Text adventure dungeon crawler", "category": "game", "builder": "Replit", "why": "AI-generated narrative via API", "layout": "Build a mobile first web app called \"Catacomb — Text Adventure\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows the current chamber name in giant glowing font. HP, Torch, and Sanity meters below.\n\nCore features:\n1. 3-5 sentence chamber description generated by an LLM (bleak, terse, evocative — 3-5 lines max)\n2. 3-4 contextual action buttons in UPPERCASE (1-3 words): GO WEST / TAKE THE KEY / DESCEND\n3. HP, Torch, and Sanity meters that shift based on choices\n4. Collapsed inventory drawer showing collected relics\n\nThe secret sauce: the dungeon is infinite — LLM generates each chamber and action buttons dynamically. No two runs are the same.\n\nUse shadcn components, Lucide icons, and OpenAI or Anthropic API. Make it look like a high end game built in 2039.", "status": "pending"}, {"day": 20, "name": "Vestige", "tagline": "Memory match — pair the apparitions", "category": "game", "builder": "v0", "why": "Visual game with shadcn cards", "layout": "Build a mobile first web app called \"Vestige — Memory Match Game\"\nUI/UX: dark mode only. Toxic slime green on deep black. Center is a 4×6 grid of face-down cards — each back showing a dim ghost icon.\n\nCore features:\n1. 12 unique paranormal symbols to match: ghost, skull, eye, moon, candle, key, raven, scythe, hourglass, hand, cross, flame\n2. Matched pairs glow toxic green and stay revealed\n3. Hero shows match count, moves, and live timer\n4. Decay Meter fills as time passes — lower score is better\n\nThe secret sauce: best-run history below the board. Your record stares at you while you play. \"New Summoning\" resets everything.\n\nUse shadcn components and Lucide icons. Make it look like a high end puzzle game built in 2039.", "status": "pending"}, {"day": 21, "name": "Séance", "tagline": "Anonymous group chat — gather the circle", "category": "social", "builder": "Replit", "why": "Realtime backend + chat UI", "layout": "Build a mobile first web app called \"Séance — Anonymous Group Chat\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows the active room with a Circle Meter counting down its 24-hour life.\n\nCore features:\n1. \"Open Circle\" button — create a room with a topic prompt\n2. Auto-assigned ghost handles: WRAITH-12, PHANTOM-04, ECHO-09\n3. Scrollable chat feed newest-at-bottom. Input: \"SPEAK TO THE CIRCLE...\"\n4. Present user count and a live pulsing pill in the hero\n\nThe secret sauce: when the timer hits zero, the room and every message in it disappears. Forever. That's not a bug. That's the whole point.\n\nUse shadcn components, Lucide icons, and Supabase Realtime. Make it look like a high end social app built in 2039.", "status": "pending"}, {"day": 22, "name": "Whisper", "tagline": "Anonymous confessions feed", "category": "social", "builder": "Replit", "why": "DB-backed feed + auth", "layout": "Build a mobile first web app called \"Whisper — Anonymous Confessions Feed\"\nUI/UX: dark mode only. Toxic slime green on deep black. Feed of anonymous confessions with auto-assigned handles: ECHO-204, VOID-17.\n\nCore features:\n1. \"Release a Whisper\" button — write modal, 280 char max\n2. Reaction row per confession: Relate / Heard / Heavy / Light (counts only, no labels)\n3. Tab row: NEW · LOUD · NEAR · MINE\n4. Skull icon to flag a confession\n\nThe secret sauce: a rotating featured whisper in the hero cycles every 6 seconds. No usernames, no avatars. Just words.\n\nUse shadcn components, Lucide icons, and Supabase. Make it look like a high end social app built in 2039.", "status": "pending"}, {"day": 23, "name": "Echo", "tagline": "Voice notes social — speak into the void", "category": "social", "builder": "Replit", "why": "Audio recording + storage", "layout": "Build a mobile first web app called \"Echo — Voice Notes Social\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Giant circular record button center-screen — toxic ring, mic icon in the middle.\n\nCore features:\n1. Hold to record up to 60s — waveform visualizer reacts to mic input in real time (toxic green bars)\n2. Release to publish. Feed shows each Echo as a waveform strip + play button + duration\n3. Reaction row: play count / reverberate / echo back\n4. Skull icon to mute an echo from your feed\n\nThe secret sauce: your voice, anonymous. Auto-generated handles. No text, no faces. Just voices in the void. The waveform is the only identity you get.\n\nUse shadcn components, Lucide icons, MediaRecorder API, and Supabase Storage. Make it look like a high end social app built in 2039.", "status": "pending"}, {"day": 24, "name": "Apparition", "tagline": "Photo journal — fleeting visions", "category": "social", "builder": "v0", "why": "Image grid + upload, design-driven", "layout": "Build a mobile first web app called \"Apparition — Photo Journal\"\nUI/UX: dark mode only. Toxic slime green on deep black. Landing is a 3-column masonry grid — hover reveals a dim toxic date overlay on each photo.\n\nCore features:\n1. \"Capture a Vision\" button — triggers camera or file input\n2. Filter pills above the grid: ALL · TODAY · WEEK · MONTH · YEAR\n3. Click any photo to open full detail view with date, caption, and \"Banish\" button\n4. Memory Meter showing progress toward an annual photo goal (365 photos)\n\nThe secret sauce: streak counter — consecutive days you've captured at least one photo. Break the streak and it shows.\n\nUse shadcn components and Lucide icons. Make it look like a high end photography app built in 2039.", "status": "pending"}, {"day": 25, "name": "Arcana", "tagline": "AI tarot reader — the cards know", "category": "ai", "builder": "Replit", "why": "LLM API + card draw logic", "layout": "Build a mobile first web app called \"Arcana — AI Tarot Reader\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Center shows tarot card slots that flip with a toxic flash as cards are drawn.\n\nCore features:\n1. Question input: \"WHAT TROUBLES THEE?\"\n2. Spread selector: SINGLE DRAW · 3-CARD (Past/Present/Future) · CELTIC CROSS\n3. \"Draw the Cards\" button — cards flip one by one, each with a toxic flash\n4. LLM generates a 4-6 line reading based on cards drawn and the question asked\n\nThe secret sauce: every reading ends with one UPPERCASE action directive on its own line. \"SIT WITH THE GRIEF.\" or \"WALK AWAY TODAY.\" No soft landings.\n\nUse shadcn components, Lucide icons, and OpenAI or Anthropic API. Make it look like a high end mystical app built in 2039.", "status": "pending"}, {"day": 26, "name": "Augur", "tagline": "AI horoscope — read the omens daily", "category": "ai", "builder": "Replit", "why": "LLM + zodiac + daily caching", "layout": "Build a mobile first web app called \"Augur — AI Daily Horoscope\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows your zodiac glyph large with today's Clarity Meter below it.\n\nCore features:\n1. Zodiac sign picker — 12 glyphs in a collapsed sheet, your sign highlighted toxic\n2. \"Read the Omen\" button — LLM generates a 5-7 line reading, Bukowski-meets-horoscope tone, no platitudes\n3. Three verdict chips at the end: LOVE: __ / WORK: __ / MONEY: __\n4. The omen locks after you read it — countdown shows when the next one unlocks\n\nThe secret sauce: the lock. One reading per day. Come back tomorrow. That constraint makes every word matter more.\n\nUse shadcn components, Lucide icons, and OpenAI or Anthropic API. Make it look like a high end mystical app built in 2039.", "status": "pending"}, {"day": 27, "name": "Haunting", "tagline": "AI ghost story generator — write your own dread", "category": "ai", "builder": "Replit", "why": "LLM streaming + style controls", "layout": "Build a mobile first web app called \"Haunting — AI Ghost Story Generator\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Story title renders huge in glowing font before the body starts streaming.\n\nCore features:\n1. Setting selector: Victorian Manor / Midwest Farmhouse / Deep Woods / Coastal Lighthouse / Apartment 4B / Desert Motel\n2. Tone selector: Slow Dread / Cosmic Horror / Folk Horror / Domestic Uncanny / Quiet Grief\n3. Length: Short (300w) / Medium (800w) / Long (1500w)\n4. \"Summon the Tale\" button — title generates first in giant glowing font, then body streams word by word with a blinking cursor\n\nThe secret sauce: the streaming. Watch the words appear like something is writing it for you in real time.\n\nUse shadcn components, Lucide icons, and a streaming LLM API. Make it look like a high end creative app built in 2039.", "status": "pending"}, {"day": 28, "name": "Medium", "tagline": "AI dream interpreter — channel the night", "category": "ai", "builder": "Replit", "why": "LLM API + journal + auth", "layout": "Build a mobile first web app called \"Medium — AI Dream Interpreter\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows your most recent dream's extracted symbols as glowing pill chips.\n\nCore features:\n1. Multi-line dream description input + mood-on-waking selector (HEAVY / UNSETTLED / LIGHT / NEUTRAL / BLISSFUL)\n2. \"Channel Last Night\" button — LLM returns a 4-6 line Jungian-style interpretation\n3. Extracted symbols shown as pill chips and tracked across all entries\n4. Recurring symbols list showing frequency and brief meaning over time\n\nThe secret sauce: patterns surface the longer you use it. WATER appeared 12 times. TEETH appeared 6 times. The more you log, the more it knows.\n\nUse shadcn components, Lucide icons, and OpenAI or Anthropic API. Make it look like a high end wellness app built in 2039.", "status": "pending"}, {"day": 29, "name": "Geist", "tagline": "Fake EMF ghost detector — phone sensor party trick", "category": "weird", "builder": "Bolt", "why": "Phone sensors + audio, viral", "layout": "Build a mobile first web app called \"Geist — Ghost Detector\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows a live EMF field value bouncing in real time from the device accelerometer and gyroscope jitter.\n\nCore features:\n1. SVG semicircular gauge with a live-sweeping needle — zones: CALM / ANOMALY / MANIFESTATION\n2. \"EVP Mode\" toggle — plays synthesized whispers via Web Audio (filtered white noise + low sine warbles)\n3. 8×8 cold-spot grid with occasional random cell flashes\n4. \"Log Anomaly\" button. Skull icon to debunk and delete an entry\n\nThe secret sauce: it's 100% fake. Add a small muted disclaimer at the bottom: \"FOR ENTERTAINMENT ONLY.\" Make it as unsettling as possible anyway.\n\nUse shadcn components, Lucide icons, DeviceMotion API, and Web Audio API. Make it look like a high end paranormal app built in 2039.", "status": "pending"}, {"day": 30, "name": "Requiem", "tagline": "Tombstone & epitaph generator — write your own goodbye", "category": "weird", "builder": "Bolt", "why": "Visual generator + share/export", "layout": "Build a mobile first web app called \"Requiem — Epitaph Generator\"\nUI/UX: dark mode only. Toxic slime green on deep black. Center of the screen is a live SVG tombstone preview — rounded top, subtle crack details, symbol slot at the bottom.\n\nCore features:\n1. Inputs: name, birth year, death year (auto-fills current year +80), tone selector\n2. Tone options: Heroic / Funny / Poetic / Bitter / Loving / Absurd / Brutal Honest\n3. Optional symbol: ghost / skull / cross / heart / infinity\n4. \"Forge the Stone\" generates a 3-4 line epitaph via LLM, then: Share / Download PNG / Copy Text\n\nThe secret sauce: the \"Brutal Honest\" tone. The LLM writes the epitaph you'd actually deserve. End the campaign right.\n\nUse shadcn components, Lucide icons, html2canvas, and OpenAI or Anthropic API. Make it look like a high end creative app built in 2039.", "status": "pending"}], "builders": [{"name": "Lovable", "tagline": "lovable.dev · the original platform — best 1:1 match", "bestFor": "Apps needing auth, DB, real persistence — Phantom, Vespers, Crypt, Hex, Reaper, Hollow, Wraith.", "why": "Day 1 was built here, so the design system is native — Tailwind v4 with CSS-first @theme, TanStack Start, React 19. Drop the DNA in styles.css and Lovable understands it instantly. Auto-wires Supabase if you need a backend."}, {"name": "v0", "tagline": "v0.dev · Next.js 15 + React + shadcn", "bestFor": "Visual / chart-heavy apps — Vapor, Witching, Vigil, Threshold, Trace, Apparition, Vestige.", "why": "Best-in-class shadcn/ui generation. Drop the DNA in globals.css. Note: v0 still defaults to Tailwind v3 in some templates — explicitly request \"Tailwind v4 with CSS-first @theme\" in the prompt to match Lovable's output."}, {"name": "Bolt", "tagline": "bolt.new · Vite + React + live preview", "bestFor": "Games, sensor-based, fast prototypes — Liminal, Banshee, Ouija, Glyph, Possessed, Geist, Requiem.", "why": "StackBlitz WebContainers run a full dev server in the browser. Edits are instant. Drop the DNA in src/styles.css. Best for things you want playable in 60 seconds with API-key-free experimentation."}, {"name": "Replit", "tagline": "replit.com · AI-integrated apps + multiplayer + APIs", "bestFor": "AI tools, social apps, anything with realtime or LLM API — Catacomb, Séance, Whisper, Echo, Arcana, Augur, Haunting, Medium.", "why": "Replit Agent ships full-stack with auth, DB, API keys baked in. Best-in-class for apps calling OpenAI/Claude. The agent handles env vars and deploys cleanly without you babysitting it."}], "honorable_mentions": [{"name": "Cursor", "why": "IDE-based agent. Best when you want to take over the one-shot for refinement."}, {"name": "Windsurf", "why": "Like Cursor but with more autonomous capability. Great for camera-on coding videos."}, {"name": "Magic Patterns", "why": "Pure UI/component generation. Use it for design-first variations."}, {"name": "Subframe", "why": "Visual builder + clean code export. Good for one-shot landing/marketing pages."}, {"name": "Tempo Labs", "why": "Visual + AI hybrid. Drag-and-drop where one-shot prompting falls short."}, {"name": "Claude Artifacts", "why": "For pure single-page utilities, this is fastest. No deploy, instant iframe."}, {"name": "ChatGPT Canvas", "why": "Comparable to Claude Artifacts. Good for variation across the campaign."}, {"name": "Devin", "why": "Autonomous agent. Best for \"set it and forget it\" days when you want to film something else."}], "palette": [{"name": "background", "hex": "#020704", "oklch": "0.12 0.015 160"}, {"name": "foreground", "hex": "#EAF6EA", "oklch": "0.96 0.02 145"}, {"name": "surface", "hex": "#06100A", "oklch": "0.16 0.02 160"}, {"name": "toxic", "hex": "#40FF2F", "oklch": "0.88 0.28 142"}, {"name": "toxic-glow", "hex": "#54FF00", "oklch": "0.92 0.30 140"}, {"name": "muted-fg", "hex": "#7E9682", "oklch": "0.65 0.04 150"}, {"name": "destructive", "hex": "#FF0022", "oklch": "0.65 0.28 25"}, {"name": "warning", "hex": "#FFA900", "oklch": "0.82 0.22 75"}], "filters": [{"k": "all", "label": "All"}, {"k": "utility", "label": "Utility"}, {"k": "game", "label": "Games"}, {"k": "social", "label": "Social"}, {"k": "ai", "label": "AI"}, {"k": "weird", "label": "Weird"}], "master_dna": "═══ SPECTRE DESIGN DNA v2 (PRODUCTION-ACCURATE) ═══\nReverse-engineered from production source code. Paste at the TOP of every one-shot prompt.\n\n╔═ STACK (matches the original) ════════════════╗\n  React 19 + Vite + Tailwind v4 (CSS-first @theme — NO tailwind.config.js)\n  + shadcn/ui (style: \"new-york\") + lucide-react icons\n  + tw-animate-css plugin\n  + class-variance-authority + tailwind-merge + clsx (the cn() utility)\n\n╔═ FONTS — Google Fonts <link> tags required ═════╗\n  Space Grotesk (400, 500, 600, 700) — display + body\n  JetBrains Mono (400, 500, 700) — all uppercase chrome, labels, mono numerics\n  NO Anton. NO Geist. The original uses Space Grotesk for hero numerics.\n\n╔═ paste this block into src/styles.css (or globals.css) ═══════════════════════════════╗\n\n@import \"tailwindcss\" source(none);\n@source \"../src\";\n@import \"tw-animate-css\";\n\n@custom-variant dark (&:is(.dark *));\n\n@theme inline {\n  --radius-sm: calc(var(--radius) - 4px);\n  --radius-md: calc(var(--radius) - 2px);\n  --radius-lg: var(--radius);\n  --radius-xl: calc(var(--radius) + 4px);\n  --color-background: var(--background);\n  --color-foreground: var(--foreground);\n  --color-card: var(--card);\n  --color-card-foreground: var(--card-foreground);\n  --color-popover: var(--popover);\n  --color-popover-foreground: var(--popover-foreground);\n  --color-primary: var(--primary);\n  --color-primary-foreground: var(--primary-foreground);\n  --color-secondary: var(--secondary);\n  --color-secondary-foreground: var(--secondary-foreground);\n  --color-muted: var(--muted);\n  --color-muted-foreground: var(--muted-foreground);\n  --color-accent: var(--accent);\n  --color-accent-foreground: var(--accent-foreground);\n  --color-destructive: var(--destructive);\n  --color-destructive-foreground: var(--destructive-foreground);\n  --color-border: var(--border);\n  --color-input: var(--input);\n  --color-ring: var(--ring);\n  --color-toxic: var(--toxic);\n  --color-toxic-foreground: var(--toxic-foreground);\n  --color-toxic-glow: var(--toxic-glow);\n  --color-danger: var(--danger);\n  --color-warning: var(--warning);\n  --color-surface: var(--surface);\n  --color-surface-elevated: var(--surface-elevated);\n  --font-display: \"Space Grotesk\", system-ui, sans-serif;\n  --font-mono: \"JetBrains Mono\", ui-monospace, monospace;\n}\n\n:root,\n.dark {\n  --radius: 0.75rem;\n  --background: oklch(0.12 0.015 160);          /* #020704 */\n  --foreground: oklch(0.96 0.02 145);           /* #EAF6EA */\n  --surface: oklch(0.16 0.02 160);              /* #06100A */\n  --surface-elevated: oklch(0.20 0.025 160);    /* #0B1A12 */\n  --card: oklch(0.16 0.02 160);\n  --card-foreground: oklch(0.96 0.02 145);\n  --popover: oklch(0.16 0.02 160);\n  --popover-foreground: oklch(0.96 0.02 145);\n  --toxic: oklch(0.88 0.28 142);                /* #40FF2F — toxic slime green */\n  --toxic-foreground: oklch(0.10 0.02 160);     /* #000502 */\n  --toxic-glow: oklch(0.92 0.30 140);           /* #54FF00 */\n  --primary: oklch(0.88 0.28 142);\n  --primary-foreground: oklch(0.10 0.02 160);\n  --secondary: oklch(0.22 0.03 160);            /* #0D1F16 */\n  --secondary-foreground: oklch(0.96 0.02 145);\n  --muted: oklch(0.20 0.02 160);                /* #0E1913 */\n  --muted-foreground: oklch(0.65 0.04 150);     /* #7E9682 */\n  --accent: oklch(0.30 0.08 145);               /* #0D3811 */\n  --accent-foreground: oklch(0.96 0.02 145);\n  --destructive: oklch(0.65 0.28 25);           /* #FF0022 */\n  --destructive-foreground: oklch(0.98 0 0);\n  --danger: oklch(0.65 0.28 25);\n  --warning: oklch(0.82 0.22 75);               /* #FFA900 */\n  --border: oklch(0.28 0.04 150 / 60%);\n  --input: oklch(0.22 0.03 160);\n  --ring: oklch(0.88 0.28 142);\n  --gradient-toxic: linear-gradient(135deg, oklch(0.88 0.28 142), oklch(0.78 0.25 160));\n  --gradient-burn: linear-gradient(90deg, oklch(0.88 0.28 142) 0%, oklch(0.85 0.22 95) 50%, oklch(0.65 0.28 25) 100%);\n  --gradient-bg: radial-gradient(ellipse at top, oklch(0.18 0.05 150 / 80%), transparent 60%), radial-gradient(ellipse at bottom, oklch(0.15 0.04 160 / 60%), transparent 70%);\n  --shadow-toxic: 0 0 40px -8px oklch(0.88 0.28 142 / 60%), 0 0 80px -20px oklch(0.88 0.28 142 / 40%);\n  --shadow-toxic-sm: 0 0 20px -4px oklch(0.88 0.28 142 / 50%);\n  --shadow-danger: 0 0 30px -6px oklch(0.65 0.28 25 / 60%);\n}\n\n@layer base {\n  * { border-color: var(--color-border); }\n  html { color-scheme: dark; }\n  body {\n    background-color: var(--color-background);\n    color: var(--color-foreground);\n    background-image: var(--gradient-bg);\n    background-attachment: fixed;\n    font-family: var(--font-display);\n    -webkit-font-smoothing: antialiased;\n  }\n  /* Whole-page scanline overlay */\n  body::before {\n    content: \"\"; position: fixed; inset: 0; pointer-events: none;\n    background: repeating-linear-gradient(0deg, transparent 0, transparent 3px, oklch(0.88 0.28 142 / 2%) 3px, oklch(0.88 0.28 142 / 2%) 4px);\n    z-index: 100; mix-blend-mode: overlay;\n  }\n}\n\n@layer utilities {\n  .text-glow { text-shadow: 0 0 10px oklch(0.88 0.28 142 / 80%), 0 0 30px oklch(0.88 0.28 142 / 50%), 0 0 60px oklch(0.88 0.28 142 / 30%); }\n  .text-glow-sm { text-shadow: 0 0 8px oklch(0.88 0.28 142 / 70%), 0 0 16px oklch(0.88 0.28 142 / 40%); }\n  .text-glow-danger { text-shadow: 0 0 10px oklch(0.65 0.28 25 / 80%), 0 0 30px oklch(0.65 0.28 25 / 50%); }\n  .border-glow { box-shadow: var(--shadow-toxic-sm); }\n  .bg-grid { background-image: linear-gradient(oklch(0.88 0.28 142 / 6%) 1px, transparent 1px), linear-gradient(90deg, oklch(0.88 0.28 142 / 6%) 1px, transparent 1px); background-size: 32px 32px; }\n  .font-mono { font-family: var(--font-mono); }\n  .font-display { font-family: var(--font-display); }\n}\n\n/* === KEYFRAMES (all four are required) === */\n@keyframes glitch {\n  0%,100% { transform: translate(0); filter: hue-rotate(0deg); opacity: 1; }\n  10% { transform: translate(-4px,2px) skewX(8deg); filter: hue-rotate(90deg); clip-path: polygon(0 10%, 100% 10%, 100% 30%, 0 30%); }\n  20% { transform: translate(6px,-2px) skewX(-6deg); filter: hue-rotate(-60deg) saturate(2); clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); }\n  35% { transform: translate(-2px,4px); filter: invert(1) hue-rotate(180deg); }\n  50% { transform: translate(8px,0) scale(1.05,0.9); filter: hue-rotate(120deg); opacity: 0.7; }\n  70% { transform: translate(-6px,-3px) skewY(4deg); filter: contrast(2); opacity: 0.4; }\n  85% { transform: translate(2px,8px) scale(0.8); opacity: 0.2; }\n  100% { transform: translate(0) scale(0); opacity: 0; }\n}\n.animate-glitch-out { animation: glitch 0.6s steps(8, end) forwards; }\n\n@keyframes pulse-glow {\n  0%,100% { text-shadow: 0 0 10px oklch(0.88 0.28 142 / 80%), 0 0 30px oklch(0.88 0.28 142 / 50%), 0 0 60px oklch(0.88 0.28 142 / 30%); }\n  50% { text-shadow: 0 0 20px oklch(0.92 0.30 140 / 100%), 0 0 50px oklch(0.92 0.30 140 / 70%), 0 0 100px oklch(0.92 0.30 140 / 50%); }\n}\n.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }\n\n@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }\n.animate-float { animation: float 4s ease-in-out infinite; }\n\n@keyframes flicker { 0%,100% { opacity: 1; } 50% { opacity: 0.92; } 52% { opacity: 0.7; } 54% { opacity: 1; } }\n.animate-flicker { animation: flicker 6s infinite; }\n\n@keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }\n.animate-scan { animation: scan 8s linear infinite; }\n\n╔═ END styles.css ═══╗\n\n╔═ SIGNATURE COMPONENTS (4 required, build them this way) ═════════════════╗\n\n[1] HERO BURN CARD — the giant centerpiece number\n  - Wrapper: <section class=\"relative mb-8 overflow-hidden rounded-3xl border border-toxic/30 bg-surface/40 p-6 backdrop-blur-sm\">\n  - Two blur orbs absolutely positioned (-left-16 -top-16, -bottom-20 -right-10) with bg-toxic/20 + blur-3xl\n  - bg-grid overlay (opacity-40)\n  - Top label: <Activity class=\"size-3\"/> + JetBrains Mono 10px uppercase tracking-[0.3em] text-toxic/80\n  - Hero number: font-display text-7xl font-bold leading-none tracking-tighter text-toxic\n    + classes: animate-pulse-glow animate-flicker  (BOTH — non-negotiable)\n    + small dollar sign: text-3xl align-top text-toxic/70\n    + cents: font-mono text-2xl text-toxic/60\n  - Meta row: pill chip + slash count + yearly figure (mono 11px tracking-widest)\n  - BurnMeter component below\n\n[2] BURN METER — segmented gradient with sweep\n  - h-3 rounded-full border border-toxic/20 bg-background/80\n  - Inner grid backing: repeating-linear-gradient(90deg, transparent 0 8px, var(--color-toxic) 8px 9px) at 15% opacity\n  - Fill div: width=pct%, background: var(--gradient-burn), box-shadow: 0 0 16px var(--toxic), inset 0 0 8px white/30%\n  - Sweep highlight: w-12 -skew-x-12 with white/30 gradient, animation: scan 2.5s linear infinite\n  - Critical (>=75%) = swap to var(--danger) for color/shadow + text-glow-danger\n\n[3] LIST ITEM (GhostCard) — the killable row\n  - rounded-xl border border-toxic/20 bg-surface/80 p-4 backdrop-blur-sm\n  - Hover: border-toxic/60 + shadow-[0_0_25px_-8px_var(--toxic)]\n  - Top scanline: absolute h-px bg-gradient-to-r from-transparent via-toxic to-transparent\n  - Left chip: size-12 rounded-lg bg-toxic/10 ring-1 ring-toxic/30\n    + Ghost icon with animate-float + text-glow-sm\n    + Status dot: -right-1 -top-1 size-3, double-layered (animate-ping outer + solid inner)\n  - Middle: Space Grotesk semibold name + JetBrains Mono mono uppercase price/freq\n  - Right: Skull button (size-10 rounded-lg border border-danger/30 bg-danger/5 text-danger\n    Hover: border-danger bg-danger/20 + shadow-[0_0_20px_-4px_var(--danger)])\n  - Click triggers .animate-glitch-out (600ms) before remove\n\n[4] PRIMARY CTA — the giant pill button\n  - h-14 w-full rounded-xl bg-toxic font-mono text-base font-bold uppercase tracking-widest text-toxic-foreground\n  - shadow-[0_0_30px_-4px_var(--toxic)]\n  - Hover: bg-toxic-glow + scale-[1.02] + shadow-[0_0_50px_-4px_var(--toxic-glow)]\n  - + Plus icon that rotates 90deg on hover\n\n╔═ HEADER PATTERN ═══╗\n  Brand chip: size-9 rounded-lg border border-toxic/40 bg-toxic/10 + Ghost icon (text-toxic + text-glow-sm)\n  Brand text: font-display text-sm font-bold tracking-tight ABOVE\n              font-mono text-[10px] uppercase tracking-[0.3em] text-toxic\n  Right pill: rounded-full border border-toxic/30 bg-surface/60 px-2.5 py-1 backdrop-blur\n              + Radio icon (animate-pulse text-toxic) + \"Live\" mono uppercase tracking-widest\n\n╔═ SECTION HEADER ═══╗\n  font-mono text-[10px] uppercase tracking-[0.3em]\n  Left: text-muted-foreground label (\"Active Ghosts\")\n  Right: text-toxic count badge (\"[06]\" — zero-padded in brackets)\n\n╔═ ICONOGRAPHY (lucide-react ONLY) ═══╗\n  Ghost  = brand mark\n  Skull  = destructive action ONLY\n  Activity / pulse-line = data/metric label\n  Flame  = burn/consumption\n  Radio  = \"Live\" indicator\n  Zap    = active/derived stat\n  TrendingDown / Sparkles = the LifeLeak warning card\n  Plus   = add/summon (always rotates 90deg on hover)\n\n╔═ VOICE & COPY (mandatory translations) ═══╗\n  \"Add Item\"        → \"Summon [Thing]\" / \"+ ADD GHOST\"\n  \"Active Items\"    → \"Active [theme noun]\" (Ghosts/Haunts/Vigils/Wails/Sigils)\n  \"Progress Bar\"    → \"[Theme] Meter\" (Burn/Haunt/Void/Rest/Power/Curse Strength)\n  \"Delete\"          → \"Banish\" / \"Kill\" / \"Break Curse\" / \"Exorcise\"\n  \"Settings\"        → \"The Lair\" / \"The Crypt\"\n  \"Profile\"         → \"Your Spectre\"\n  \"Submit\"          → \"Bind [Thing]\"\n  Pluralization is conditional (1 ghost, 2 ghosts).\n  Footer signature: \"<Brand> v<X>.<NNN> // <Tagline>\"\n\n╔═ MOBILE LAYOUT ═══╗\n  <main class=\"relative mx-auto flex min-h-screen w-full max-w-md flex-col px-5 pb-32 pt-8\">\n  Always max-w-md. Always pb-32. Always px-5 pt-8.\n\n╔═ PWA ═══╗\n  display: standalone | theme-color: oklch(0.12 0.015 160) → #020704 | dark mode only\n\n═══ END DNA v2 ═══"};
+let currentFilter = 'all';
+let expandedDay = null;
+
+function copyText(text, btn) {
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+  };
+  const promise = (navigator.clipboard && window.isSecureContext)
+    ? navigator.clipboard.writeText(text).catch(fallback)
+    : Promise.resolve(fallback());
+  promise.then(() => {
+    btn.classList.add('copied');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✓ Copied';
+    setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = orig; }, 1500);
+  }).catch(() => { btn.innerHTML = '⚠ Try again'; });
+}
+
+document.getElementById('dna-pre').textContent = STATE.master_dna;
+document.getElementById('copy-dna').onclick = function() { copyText(STATE.master_dna, this); };
+
+document.querySelectorAll('[data-filter]').forEach(btn => {
+  btn.onclick = () => {
+    currentFilter = btn.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b.dataset.filter === currentFilter));
+    document.querySelectorAll('.app').forEach(card => {
+      const cat = card.dataset.category;
+      const status = card.dataset.status;
+      let show = false;
+      if (currentFilter === 'all') show = true;
+      else if (currentFilter === 'done') show = status === 'done';
+      else if (currentFilter === 'pending') show = status !== 'done';
+      else show = cat === currentFilter;
+      card.style.display = show ? '' : 'none';
+    });
+    const visible = document.querySelectorAll('.app').length - document.querySelectorAll('.app[style*="display: none"]').length;
+    document.getElementById('count-display').textContent = '[' + String(visible).padStart(2,'0') + ']';
+  };
+});
+
+document.querySelectorAll('[data-toggle]').forEach(btn => {
+  btn.onclick = () => {
+    const day = parseInt(btn.dataset.toggle);
+    const card = document.querySelector('.app[data-day="' + day + '"]');
+    card.classList.toggle('expanded');
+    btn.innerHTML = card.classList.contains('expanded') ? '▲ Collapse' : '▼ View Prompt';
+  };
+});
+
+document.querySelectorAll('[data-copy-full]').forEach(btn => {
+  btn.onclick = () => {
+    const day = parseInt(btn.dataset.copyFull);
+    const app = STATE.apps.find(a => a.day === day);
+    // layout now has the full Spectre DNA embedded at the top — copy as-is
+    copyText(app.layout, btn);
+  };
+});
+document.querySelectorAll('[data-copy-layout]').forEach(btn => {
+  btn.onclick = () => {
+    const day = parseInt(btn.dataset.copyLayout);
+    const app = STATE.apps.find(a => a.day === day);
+    copyText(app.layout, btn);
+  };
+});
+
+// Day-grid cells scroll to corresponding app
+document.querySelectorAll('.day-cell').forEach(cell => {
+  cell.onclick = () => {
+    const day = cell.dataset.day;
+    const target = document.querySelector('.app[data-day="' + day + '"]');
+    if (target) { target.scrollIntoView({behavior:'smooth', block:'center'}); target.classList.add('expanded'); const tbtn = target.querySelector('[data-toggle]'); if(tbtn) tbtn.innerHTML = '▲ Collapse'; }
+  };
+});
+</script>
+</body>
+</html>

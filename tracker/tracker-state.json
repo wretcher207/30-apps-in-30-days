@@ -1,0 +1,452 @@
+{
+  "last_synced": "2026-05-01T13:01:58.195373+00:00",
+  "user": "wretcher207",
+  "total": 30,
+  "completed": 2,
+  "apps": [
+    {
+      "day": 1,
+      "name": "Ghostly",
+      "tagline": "Subscription burn tracker — the genesis",
+      "category": "utility",
+      "builder": "Lovable",
+      "why": "Day 1 — the prototype that defined the Spectre DNA",
+      "layout": "Build a mobile first web app called \"Ghostly — Subscription Tracker\"\nUI/UX: dark mode only. Cyber neon — deep blacks, toxic slime green accents. Hero shows a massive glowing monthly burn total front and center.\n\nCore features:\n1. \"Summon a Ghost\" button — enter name, price, frequency (monthly/yearly/weekly)\n2. Active ghost list with floating ghost icons and price per month\n3. \"Banish\" button on each that triggers a glitch-out animation before deleting\n4. Burn Meter progress bar that fills and shifts from green to red as spend climbs\n\nThe secret sauce: a \"LifeLeak\" card at the bottom — calculates how much the monthly total would compound to over 12 years at 7% interest. Make it glow danger red. Make it hurt to look at.\n\nUse shadcn components and Lucide icons. Make it look like a high end fintech app built in 2039.",
+      "status": "done",
+      "repo_url": "https://github.com/wretcher207/ghostly-burn-tracker",
+      "repo_name": "ghostly-burn-tracker",
+      "homepage": null,
+      "description": null,
+      "language": "TypeScript",
+      "topics": [],
+      "pushed_at": "2026-04-30T16:42:21Z",
+      "created_at": "2026-04-30T16:42:16Z",
+      "commits": 6,
+      "stars": 0
+    },
+    {
+      "day": 2,
+      "name": "Phantom",
+      "tagline": "The habits that haunt you",
+      "category": "utility",
+      "builder": "Lovable",
+      "why": "Auth + DB + daily check-ins",
+      "layout": "Build a mobile first web app called \"Phantom — Habit Tracker\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows today's habit completion percentage with a glowing Haunt Meter.\n\nCore features:\n1. \"Summon Habit\" button — enter habit name and daily target\n2. Each habit is a \"Haunt\" — daily check-in builds a streak counter\n3. \"Break Curse\" button glitch-animates on delete\n4. Haunt Meter showing today's overall completion percentage\n\nThe secret sauce: a \"Days Lost\" card — total skipped check-ins multiplied by days remaining in the year. The number should sting.\n\nUse shadcn components and Lucide icons. Make it look like a high end productivity app built in 2039.",
+      "status": "done",
+      "repo_url": "https://replit.com/@wretcher207",
+      "repo_name": "phantom @ replit",
+      "language": "JavaScript",
+      "pushed_at": "2026-04-29T20:00:00Z",
+      "notes": "Built on Replit (no Core account, can't auto-connect to GitHub)."
+    },
+    {
+      "day": 3,
+      "name": "Vespers",
+      "tagline": "Sleep tracker for the unrested",
+      "category": "utility",
+      "builder": "Lovable",
+      "why": "Daily logs + chart + persistent storage",
+      "layout": "Build a mobile first web app called \"Vespers — Sleep Tracker\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows last night's hours with a glowing Rest Meter.\n\nCore features:\n1. Log each night — time down, time up, hours auto-calculated\n2. 7-day area chart of sleep history\n3. Sleep rules (\"Active Vigils\") like \"no screens after 10pm\" with streak counters\n4. \"Break Vigil\" to delete a rule with glitch animation\n\nThe secret sauce: a \"Sleep Debt\" card — total hours under target over the last 30 days in danger red. You can't hide from the math.\n\nUse shadcn components and Lucide icons. Make it look like a high end wellness app built in 2039.",
+      "status": "next"
+    },
+    {
+      "day": 4,
+      "name": "Hollow",
+      "tagline": "Calorie & macro void tracker",
+      "category": "utility",
+      "builder": "Lovable",
+      "why": "Food DB + daily aggregates + auth",
+      "layout": "Build a mobile first web app called \"Hollow — Calorie Tracker\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows today's calorie total vs target with a Void Meter.\n\nCore features:\n1. \"Feed the Void\" button — log a meal with name and calories\n2. 3 macro rings (Protein / Carbs / Fat) using radial bar charts\n3. Each meal in a card list with a \"Banish\" button\n4. Running calorie deficit/surplus shown as a secondary hero number\n\nThe secret sauce: that secondary number — are you feeding the void, or are you the void? Make it hit different depending on which way it goes.\n\nUse shadcn components and Lucide icons. Make it look like a high end health app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 5,
+      "name": "Wraith",
+      "tagline": "Workout logger for the shadow self",
+      "category": "utility",
+      "builder": "Lovable",
+      "why": "Sets/reps/weight log + history",
+      "layout": "Build a mobile first web app called \"Wraith — Workout Logger\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows today's total tonnage (total lbs lifted) with a Power Meter.\n\nCore features:\n1. \"Conjure Set\" button — log exercise, reps, and weight\n2. Muscle group pill row to tag the session (Chest / Back / Legs / Shoulders / Arms)\n3. Power Meter fills as volume builds during the session\n4. Each set in a card list with \"Banish Set\" button\n\nThe secret sauce: a \"Weekly Volume\" card comparing this week's tonnage to last week's. Toxic green if you're up, danger red if you're down.\n\nUse shadcn components and Lucide icons. Make it look like a high end fitness app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 6,
+      "name": "Vapor",
+      "tagline": "Mood tracker for misty minds",
+      "category": "utility",
+      "builder": "v0",
+      "why": "Visual chart-heavy with shadcn + Recharts",
+      "layout": "Build a mobile first web app called \"Vapor — Mood Tracker\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows today's mood as a large glowing label — HEAVY / RESTLESS / STEADY / CHARGED / CLEAR.\n\nCore features:\n1. 5-state mood selector row with emoji — selected state pulses toxic green\n2. 30-day mood line chart with toxic green stroke\n3. Recent mood entries in cards with \"Disperse\" button\n4. Running mood average and trend arrow in the hero\n\nThe secret sauce: that trend arrow — is the mist lifting or thickening? One glance and you know which way you're headed.\n\nUse shadcn components and Lucide icons. Make it look like a high end mental health app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 7,
+      "name": "Witching",
+      "tagline": "Cycle tracker by moon phase",
+      "category": "utility",
+      "builder": "v0",
+      "why": "Calendar visualization with rich SVG",
+      "layout": "Build a mobile first web app called \"Witching — Cycle Tracker\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows current cycle day in a large SVG moon ring — today glows toxic, past days dim, future days faded.\n\nCore features:\n1. Symptom pill grid to log today — Cramps / Bloating / Mood Shift / Fatigue / Cravings\n2. Harvest Meter showing progress through current cycle\n3. Recent entries in cards with \"Uncast\" button and glitch animation\n4. Average cycle length calculated and displayed from logged history\n\nThe secret sauce: the app learns your rhythm over time. The more you log, the better it predicts what's coming.\n\nUse shadcn components and Lucide icons. Make it look like a high end wellness app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 8,
+      "name": "Liminal",
+      "tagline": "Pomodoro for the threshold-walker",
+      "category": "utility",
+      "builder": "Bolt",
+      "why": "Timer + audio cues, fast iteration",
+      "layout": "Build a mobile first web app called \"Liminal — Focus Timer\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows a large countdown with a circular SVG progress ring in toxic green.\n\nCore features:\n1. Config panel — focus length, break length, number of rounds\n2. \"Begin Crossing\" / \"Pause\" / \"End Session\" controls\n3. Round progress dots showing where you are in the full session\n4. Today's completed sessions in a card list below\n\nThe secret sauce: Web Audio API chime on session end — synthesized tone, no audio file needed. Timer flicker intensifies under 5 minutes. The crossing feels real.\n\nUse shadcn components and Lucide icons. Make it look like a high end productivity app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 9,
+      "name": "Crypt",
+      "tagline": "Notes sealed in the dark",
+      "category": "utility",
+      "builder": "Lovable",
+      "why": "Auth + encrypted notes + tagging",
+      "layout": "Build a mobile first web app called \"Crypt — Encrypted Notes\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Landing shows a notes list with a search bar: \"EXHUME A MEMORY...\"\n\nCore features:\n1. \"Inter a Note\" button — title, body, and tags\n2. Notes list in cards with tag chips below each entry\n3. Tag filter chips above the list (scrollable row)\n4. \"Exhume Permanently\" as the delete action with glitch animation\n\nThe secret sauce: a Vault Meter at the bottom showing how full the crypt is. Notes are interred, not saved. The language should feel like burial throughout.\n\nUse shadcn components, Lucide icons, and Supabase for auth and encrypted storage. Make it look like a high end security app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 10,
+      "name": "Banshee",
+      "tagline": "Reminders that scream",
+      "category": "utility",
+      "builder": "Bolt",
+      "why": "Notification + alarm sound, fast prototype",
+      "layout": "Build a mobile first web app called \"Banshee — Reminder App\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows the next upcoming reminder with a live countdown as the hero number.\n\nCore features:\n1. \"Summon a Wail\" button — name, date/time, and repeat options\n2. Pending reminders in cards. Overdue rows glow danger red\n3. SVG 24-hour arc with ghost icons positioned at each reminder's time slot\n4. \"Silence\" button on each to dismiss with glitch animation\n\nThe secret sauce: overdue wail count shown in danger red in the hero. They're screaming at you. Every minute you ignore them, they get louder.\n\nUse shadcn components, Lucide icons, and Web Notifications API. Make it look like a high end productivity app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 11,
+      "name": "Hex",
+      "tagline": "Password vault under a curse",
+      "category": "utility",
+      "builder": "Lovable",
+      "why": "Auth + encryption + vault",
+      "layout": "Build a mobile first web app called \"Hex — Password Vault\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows a Curse Strength Meter — your overall password health at a glance.\n\nCore features:\n1. \"Forge a Sigil\" button — site, username, generated or custom password\n2. Per-entry strength indicator — weak sigils glow danger red, strong ones glow toxic green\n3. Search bar: \"DIVINE A SIGIL...\"\n4. \"Unbind\" to delete with glitch animation\n\nThe secret sauce: the vault auto-locks after 5 minutes idle. A countdown timer ticks at the bottom. When it hits zero — locked. Time is always running out.\n\nUse shadcn components, Lucide icons, and encrypted local storage. Make it look like a high end security app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 12,
+      "name": "Vigil",
+      "tagline": "Birthdays & anniversaries — kept watch",
+      "category": "utility",
+      "builder": "v0",
+      "why": "Calendar + countdown, design-driven",
+      "layout": "Build a mobile first web app called \"Vigil — Date Tracker\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows the next upcoming date with a glowing day countdown as the hero number.\n\nCore features:\n1. \"Keep a Watch\" button — name, date, type (birthday / anniversary / milestone / grief)\n2. Upcoming dates in cards sorted by days remaining\n3. Watch Meter showing where you are in the current year\n4. \"Stop Watching\" to remove with glitch animation\n\nThe secret sauce: grief dates get a subtle danger tint — death anniversaries, loss milestones. Not alarming. Just honest. Some dates carry weight and the app knows it.\n\nUse shadcn components and Lucide icons. Make it look like a high end personal app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 13,
+      "name": "Threshold",
+      "tagline": "Goal tracker — the doorway counts",
+      "category": "utility",
+      "builder": "v0",
+      "why": "Progress visualization + milestones",
+      "layout": "Build a mobile first web app called \"Threshold — Goal Tracker\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows your primary goal's progress with a large number and Passage Meter.\n\nCore features:\n1. \"Carve a Threshold\" button — goal name, target value, current value, unit (miles/dollars/books/etc.)\n2. Milestone dots on each goal that lock as they're crossed\n3. Estimated completion date calculated from current pace shown under each goal\n4. \"Abandon\" to delete with glitch animation\n\nThe secret sauce: that estimated completion date. It's either motivating or devastating depending on your pace. The app won't lie to you.\n\nUse shadcn components and Lucide icons. Make it look like a high end productivity app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 14,
+      "name": "Trace",
+      "tagline": "Travel trail — every footstep recorded",
+      "category": "utility",
+      "builder": "v0",
+      "why": "Map + itinerary cards",
+      "layout": "Build a mobile first web app called \"Trace — Travel Itinerary\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows current trip with a Trail Meter (day X of Y) and next destination countdown.\n\nCore features:\n1. \"Mark a Footprint\" button — trip name, destination, dates\n2. Day-by-day events in cards — time, activity, notes\n3. SVG silhouette of the destination country with toxic route dots\n4. \"Erase\" to delete with glitch animation\n\nThe secret sauce: \"Next Stop\" callout in the hero — upcoming destination with a countdown in days. The world is haunted and you're moving through it.\n\nUse shadcn components and Lucide icons. Make it look like a high end travel app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 15,
+      "name": "Reaper",
+      "tagline": "Debt payoff — collecting souls",
+      "category": "utility",
+      "builder": "Lovable",
+      "why": "Auth + amortization calc",
+      "layout": "Build a mobile first web app called \"Reaper — Debt Payoff Tracker\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows total debt remaining with a Harvest Meter (percentage paid off) and a debt-free date.\n\nCore features:\n1. \"Bind a Debt\" button — name, original amount, remaining balance, APR, monthly payment\n2. High-APR debts glow danger red — the reaper wants those first\n3. Debt-free estimated date calculated below the meter\n4. \"Release\" button when a debt is paid in full\n\nThe secret sauce: a \"Total Interest This Year\" card in danger red with an animated counter ticking up in real time. Watch what the interest costs you every second.\n\nUse shadcn components and Lucide icons. Make it look like a high end fintech app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 16,
+      "name": "Ouija",
+      "tagline": "Decision oracle — let the spirits choose",
+      "category": "game",
+      "builder": "Bolt",
+      "why": "Animation-heavy, no backend",
+      "layout": "Build a mobile first web app called \"Ouija — Decision Oracle\"\nUI/UX: dark mode only. Toxic slime green on deep black. Center of screen is a large SVG planchette over a faded Ouija board alphabet arc with YES / NO / FAREWELL corners.\n\nCore features:\n1. Question input: \"What plagues thee, mortal?\"\n2. \"Channel the Answer\" button — planchette animates 3-4 seconds then lands\n3. 24 possible answers ranging from cryptic to funny to genuinely unsettling — \"BEWARE TUESDAY.\" \"THE OLD WAYS WORK.\" \"ASK NO MORE.\"\n4. Recent channelings in cards with \"Forget\" to wipe with glitch animation\n\nThe secret sauce: the answers themselves. Write them weird. Some should feel like actual warnings.\n\nUse shadcn components and Lucide icons. Make it look like a high end novelty app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 17,
+      "name": "Glyph",
+      "tagline": "Daily rune puzzle — decode the symbol",
+      "category": "game",
+      "builder": "Bolt",
+      "why": "Wordle-clone — pure frontend",
+      "layout": "Build a mobile first web app called \"Glyph — Daily Rune Puzzle\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Center is a 6×5 word grid — correct position glows toxic green, wrong position glows amber, wrong letter goes dim.\n\nCore features:\n1. 5-letter word, 6 guesses. Word list is horror-themed: GHOST, CRYPT, HAUNT, GHOUL, MOURN, GRAVE, CURSE, SHADE, RAVEN, BONES, BLEED, EMBER, NIGHT\n2. QWERTY keyboard at bottom, color-coded to match\n3. Daily word is date-seeded — same word for everyone on the same day\n4. Streak counter lives in the hero\n\nThe secret sauce: post-win share card generates a toxic emoji grid (🟩⬛🟨) copied to clipboard. \"Share the Haunting.\" The streak is the real game.\n\nUse shadcn components and Lucide icons. Make it look like a high end puzzle app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 18,
+      "name": "Possessed",
+      "tagline": "Idle haunted house — your spirits work for you",
+      "category": "game",
+      "builder": "Bolt",
+      "why": "Idle clicker logic, viral hook",
+      "layout": "Build a mobile first web app called \"Possessed — Idle Haunted House\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows an \"Ectoplasm\" counter ticking up every second. SVG haunted house silhouette with floating ghost icons.\n\nCore features:\n1. Giant \"HAUNT\" tap button — adds ectoplasm on click with a toxic flash\n2. Ghost roster in cards — each with level, passive ecto/sec rate, and upgrade cost\n3. Locked ghost tiers show as silhouettes until unlocked\n4. Numbers in compact notation: 1.2M, 847K, never enough\n\nThe secret sauce: Prestige system — rebirth resets your ghosts but multiplies the ecto rate permanently. You'll do it again. And again.\n\nUse shadcn components and Lucide icons. Make it look like a high end idle game built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 19,
+      "name": "Catacomb",
+      "tagline": "Text adventure dungeon crawler",
+      "category": "game",
+      "builder": "Replit",
+      "why": "AI-generated narrative via API",
+      "layout": "Build a mobile first web app called \"Catacomb — Text Adventure\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows the current chamber name in giant glowing font. HP, Torch, and Sanity meters below.\n\nCore features:\n1. 3-5 sentence chamber description generated by an LLM (bleak, terse, evocative — 3-5 lines max)\n2. 3-4 contextual action buttons in UPPERCASE (1-3 words): GO WEST / TAKE THE KEY / DESCEND\n3. HP, Torch, and Sanity meters that shift based on choices\n4. Collapsed inventory drawer showing collected relics\n\nThe secret sauce: the dungeon is infinite — LLM generates each chamber and action buttons dynamically. No two runs are the same.\n\nUse shadcn components, Lucide icons, and OpenAI or Anthropic API. Make it look like a high end game built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 20,
+      "name": "Vestige",
+      "tagline": "Memory match — pair the apparitions",
+      "category": "game",
+      "builder": "v0",
+      "why": "Visual game with shadcn cards",
+      "layout": "Build a mobile first web app called \"Vestige — Memory Match Game\"\nUI/UX: dark mode only. Toxic slime green on deep black. Center is a 4×6 grid of face-down cards — each back showing a dim ghost icon.\n\nCore features:\n1. 12 unique paranormal symbols to match: ghost, skull, eye, moon, candle, key, raven, scythe, hourglass, hand, cross, flame\n2. Matched pairs glow toxic green and stay revealed\n3. Hero shows match count, moves, and live timer\n4. Decay Meter fills as time passes — lower score is better\n\nThe secret sauce: best-run history below the board. Your record stares at you while you play. \"New Summoning\" resets everything.\n\nUse shadcn components and Lucide icons. Make it look like a high end puzzle game built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 21,
+      "name": "Séance",
+      "tagline": "Anonymous group chat — gather the circle",
+      "category": "social",
+      "builder": "Replit",
+      "why": "Realtime backend + chat UI",
+      "layout": "Build a mobile first web app called \"Séance — Anonymous Group Chat\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows the active room with a Circle Meter counting down its 24-hour life.\n\nCore features:\n1. \"Open Circle\" button — create a room with a topic prompt\n2. Auto-assigned ghost handles: WRAITH-12, PHANTOM-04, ECHO-09\n3. Scrollable chat feed newest-at-bottom. Input: \"SPEAK TO THE CIRCLE...\"\n4. Present user count and a live pulsing pill in the hero\n\nThe secret sauce: when the timer hits zero, the room and every message in it disappears. Forever. That's not a bug. That's the whole point.\n\nUse shadcn components, Lucide icons, and Supabase Realtime. Make it look like a high end social app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 22,
+      "name": "Whisper",
+      "tagline": "Anonymous confessions feed",
+      "category": "social",
+      "builder": "Replit",
+      "why": "DB-backed feed + auth",
+      "layout": "Build a mobile first web app called \"Whisper — Anonymous Confessions Feed\"\nUI/UX: dark mode only. Toxic slime green on deep black. Feed of anonymous confessions with auto-assigned handles: ECHO-204, VOID-17.\n\nCore features:\n1. \"Release a Whisper\" button — write modal, 280 char max\n2. Reaction row per confession: Relate / Heard / Heavy / Light (counts only, no labels)\n3. Tab row: NEW · LOUD · NEAR · MINE\n4. Skull icon to flag a confession\n\nThe secret sauce: a rotating featured whisper in the hero cycles every 6 seconds. No usernames, no avatars. Just words.\n\nUse shadcn components, Lucide icons, and Supabase. Make it look like a high end social app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 23,
+      "name": "Echo",
+      "tagline": "Voice notes social — speak into the void",
+      "category": "social",
+      "builder": "Replit",
+      "why": "Audio recording + storage",
+      "layout": "Build a mobile first web app called \"Echo — Voice Notes Social\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Giant circular record button center-screen — toxic ring, mic icon in the middle.\n\nCore features:\n1. Hold to record up to 60s — waveform visualizer reacts to mic input in real time (toxic green bars)\n2. Release to publish. Feed shows each Echo as a waveform strip + play button + duration\n3. Reaction row: play count / reverberate / echo back\n4. Skull icon to mute an echo from your feed\n\nThe secret sauce: your voice, anonymous. Auto-generated handles. No text, no faces. Just voices in the void. The waveform is the only identity you get.\n\nUse shadcn components, Lucide icons, MediaRecorder API, and Supabase Storage. Make it look like a high end social app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 24,
+      "name": "Apparition",
+      "tagline": "Photo journal — fleeting visions",
+      "category": "social",
+      "builder": "v0",
+      "why": "Image grid + upload, design-driven",
+      "layout": "Build a mobile first web app called \"Apparition — Photo Journal\"\nUI/UX: dark mode only. Toxic slime green on deep black. Landing is a 3-column masonry grid — hover reveals a dim toxic date overlay on each photo.\n\nCore features:\n1. \"Capture a Vision\" button — triggers camera or file input\n2. Filter pills above the grid: ALL · TODAY · WEEK · MONTH · YEAR\n3. Click any photo to open full detail view with date, caption, and \"Banish\" button\n4. Memory Meter showing progress toward an annual photo goal (365 photos)\n\nThe secret sauce: streak counter — consecutive days you've captured at least one photo. Break the streak and it shows.\n\nUse shadcn components and Lucide icons. Make it look like a high end photography app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 25,
+      "name": "Arcana",
+      "tagline": "AI tarot reader — the cards know",
+      "category": "ai",
+      "builder": "Replit",
+      "why": "LLM API + card draw logic",
+      "layout": "Build a mobile first web app called \"Arcana — AI Tarot Reader\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Center shows tarot card slots that flip with a toxic flash as cards are drawn.\n\nCore features:\n1. Question input: \"WHAT TROUBLES THEE?\"\n2. Spread selector: SINGLE DRAW · 3-CARD (Past/Present/Future) · CELTIC CROSS\n3. \"Draw the Cards\" button — cards flip one by one, each with a toxic flash\n4. LLM generates a 4-6 line reading based on cards drawn and the question asked\n\nThe secret sauce: every reading ends with one UPPERCASE action directive on its own line. \"SIT WITH THE GRIEF.\" or \"WALK AWAY TODAY.\" No soft landings.\n\nUse shadcn components, Lucide icons, and OpenAI or Anthropic API. Make it look like a high end mystical app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 26,
+      "name": "Augur",
+      "tagline": "AI horoscope — read the omens daily",
+      "category": "ai",
+      "builder": "Replit",
+      "why": "LLM + zodiac + daily caching",
+      "layout": "Build a mobile first web app called \"Augur — AI Daily Horoscope\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows your zodiac glyph large with today's Clarity Meter below it.\n\nCore features:\n1. Zodiac sign picker — 12 glyphs in a collapsed sheet, your sign highlighted toxic\n2. \"Read the Omen\" button — LLM generates a 5-7 line reading, Bukowski-meets-horoscope tone, no platitudes\n3. Three verdict chips at the end: LOVE: __ / WORK: __ / MONEY: __\n4. The omen locks after you read it — countdown shows when the next one unlocks\n\nThe secret sauce: the lock. One reading per day. Come back tomorrow. That constraint makes every word matter more.\n\nUse shadcn components, Lucide icons, and OpenAI or Anthropic API. Make it look like a high end mystical app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 27,
+      "name": "Haunting",
+      "tagline": "AI ghost story generator — write your own dread",
+      "category": "ai",
+      "builder": "Replit",
+      "why": "LLM streaming + style controls",
+      "layout": "Build a mobile first web app called \"Haunting — AI Ghost Story Generator\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Story title renders huge in glowing font before the body starts streaming.\n\nCore features:\n1. Setting selector: Victorian Manor / Midwest Farmhouse / Deep Woods / Coastal Lighthouse / Apartment 4B / Desert Motel\n2. Tone selector: Slow Dread / Cosmic Horror / Folk Horror / Domestic Uncanny / Quiet Grief\n3. Length: Short (300w) / Medium (800w) / Long (1500w)\n4. \"Summon the Tale\" button — title generates first in giant glowing font, then body streams word by word with a blinking cursor\n\nThe secret sauce: the streaming. Watch the words appear like something is writing it for you in real time.\n\nUse shadcn components, Lucide icons, and a streaming LLM API. Make it look like a high end creative app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 28,
+      "name": "Medium",
+      "tagline": "AI dream interpreter — channel the night",
+      "category": "ai",
+      "builder": "Replit",
+      "why": "LLM API + journal + auth",
+      "layout": "Build a mobile first web app called \"Medium — AI Dream Interpreter\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows your most recent dream's extracted symbols as glowing pill chips.\n\nCore features:\n1. Multi-line dream description input + mood-on-waking selector (HEAVY / UNSETTLED / LIGHT / NEUTRAL / BLISSFUL)\n2. \"Channel Last Night\" button — LLM returns a 4-6 line Jungian-style interpretation\n3. Extracted symbols shown as pill chips and tracked across all entries\n4. Recurring symbols list showing frequency and brief meaning over time\n\nThe secret sauce: patterns surface the longer you use it. WATER appeared 12 times. TEETH appeared 6 times. The more you log, the more it knows.\n\nUse shadcn components, Lucide icons, and OpenAI or Anthropic API. Make it look like a high end wellness app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 29,
+      "name": "Geist",
+      "tagline": "Fake EMF ghost detector — phone sensor party trick",
+      "category": "weird",
+      "builder": "Bolt",
+      "why": "Phone sensors + audio, viral",
+      "layout": "Build a mobile first web app called \"Geist — Ghost Detector\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows a live EMF field value bouncing in real time from the device accelerometer and gyroscope jitter.\n\nCore features:\n1. SVG semicircular gauge with a live-sweeping needle — zones: CALM / ANOMALY / MANIFESTATION\n2. \"EVP Mode\" toggle — plays synthesized whispers via Web Audio (filtered white noise + low sine warbles)\n3. 8×8 cold-spot grid with occasional random cell flashes\n4. \"Log Anomaly\" button. Skull icon to debunk and delete an entry\n\nThe secret sauce: it's 100% fake. Add a small muted disclaimer at the bottom: \"FOR ENTERTAINMENT ONLY.\" Make it as unsettling as possible anyway.\n\nUse shadcn components, Lucide icons, DeviceMotion API, and Web Audio API. Make it look like a high end paranormal app built in 2039.",
+      "status": "pending"
+    },
+    {
+      "day": 30,
+      "name": "Requiem",
+      "tagline": "Tombstone & epitaph generator — write your own goodbye",
+      "category": "weird",
+      "builder": "Bolt",
+      "why": "Visual generator + share/export",
+      "layout": "Build a mobile first web app called \"Requiem — Epitaph Generator\"\nUI/UX: dark mode only. Toxic slime green on deep black. Center of the screen is a live SVG tombstone preview — rounded top, subtle crack details, symbol slot at the bottom.\n\nCore features:\n1. Inputs: name, birth year, death year (auto-fills current year +80), tone selector\n2. Tone options: Heroic / Funny / Poetic / Bitter / Loving / Absurd / Brutal Honest\n3. Optional symbol: ghost / skull / cross / heart / infinity\n4. \"Forge the Stone\" generates a 3-4 line epitaph via LLM, then: Share / Download PNG / Copy Text\n\nThe secret sauce: the \"Brutal Honest\" tone. The LLM writes the epitaph you'd actually deserve. End the campaign right.\n\nUse shadcn components, Lucide icons, html2canvas, and OpenAI or Anthropic API. Make it look like a high end creative app built in 2039.",
+      "status": "pending"
+    }
+  ],
+  "builders": [
+    {
+      "name": "Lovable",
+      "tagline": "lovable.dev · the original platform — best 1:1 match",
+      "bestFor": "Apps needing auth, DB, real persistence — Phantom, Vespers, Crypt, Hex, Reaper, Hollow, Wraith.",
+      "why": "Day 1 was built here, so the design system is native — Tailwind v4 with CSS-first @theme, TanStack Start, React 19. Drop the DNA in styles.css and Lovable understands it instantly. Auto-wires Supabase if you need a backend."
+    },
+    {
+      "name": "v0",
+      "tagline": "v0.dev · Next.js 15 + React + shadcn",
+      "bestFor": "Visual / chart-heavy apps — Vapor, Witching, Vigil, Threshold, Trace, Apparition, Vestige.",
+      "why": "Best-in-class shadcn/ui generation. Drop the DNA in globals.css. Note: v0 still defaults to Tailwind v3 in some templates — explicitly request \"Tailwind v4 with CSS-first @theme\" in the prompt to match Lovable's output."
+    },
+    {
+      "name": "Bolt",
+      "tagline": "bolt.new · Vite + React + live preview",
+      "bestFor": "Games, sensor-based, fast prototypes — Liminal, Banshee, Ouija, Glyph, Possessed, Geist, Requiem.",
+      "why": "StackBlitz WebContainers run a full dev server in the browser. Edits are instant. Drop the DNA in src/styles.css. Best for things you want playable in 60 seconds with API-key-free experimentation."
+    },
+    {
+      "name": "Replit",
+      "tagline": "replit.com · AI-integrated apps + multiplayer + APIs",
+      "bestFor": "AI tools, social apps, anything with realtime or LLM API — Catacomb, Séance, Whisper, Echo, Arcana, Augur, Haunting, Medium.",
+      "why": "Replit Agent ships full-stack with auth, DB, API keys baked in. Best-in-class for apps calling OpenAI/Claude. The agent handles env vars and deploys cleanly without you babysitting it."
+    }
+  ],
+  "honorable_mentions": [
+    {
+      "name": "Cursor",
+      "why": "IDE-based agent. Best when you want to take over the one-shot for refinement."
+    },
+    {
+      "name": "Windsurf",
+      "why": "Like Cursor but with more autonomous capability. Great for camera-on coding videos."
+    },
+    {
+      "name": "Magic Patterns",
+      "why": "Pure UI/component generation. Use it for design-first variations."
+    },
+    {
+      "name": "Subframe",
+      "why": "Visual builder + clean code export. Good for one-shot landing/marketing pages."
+    },
+    {
+      "name": "Tempo Labs",
+      "why": "Visual + AI hybrid. Drag-and-drop where one-shot prompting falls short."
+    },
+    {
+      "name": "Claude Artifacts",
+      "why": "For pure single-page utilities, this is fastest. No deploy, instant iframe."
+    },
+    {
+      "name": "ChatGPT Canvas",
+      "why": "Comparable to Claude Artifacts. Good for variation across the campaign."
+    },
+    {
+      "name": "Devin",
+      "why": "Autonomous agent. Best for \"set it and forget it\" days when you want to film something else."
+    }
+  ],
+  "palette": [
+    {
+      "name": "background",
+      "hex": "#020704",
+      "oklch": "0.12 0.015 160"
+    },
+    {
+      "name": "foreground",
+      "hex": "#EAF6EA",
+      "oklch": "0.96 0.02 145"
+    },
+    {
+      "name": "surface",
+      "hex": "#06100A",
+      "oklch": "0.16 0.02 160"
+    },
+    {
+      "name": "toxic",
+      "hex": "#40FF2F",
+      "oklch": "0.88 0.28 142"
+    },
+    {
+      "name": "toxic-glow",
+      "hex": "#54FF00",
+      "oklch": "0.92 0.30 140"
+    },
+    {
+      "name": "muted-fg",
+      "hex": "#7E9682",
+      "oklch": "0.65 0.04 150"
+    },
+    {
+      "name": "destructive",
+      "hex": "#FF0022",
+      "oklch": "0.65 0.28 25"
+    },
+    {
+      "name": "warning",
+      "hex": "#FFA900",
+      "oklch": "0.82 0.22 75"
+    }
+  ],
+  "filters": [
+    {
+      "k": "all",
+      "label": "All"
+    },
+    {
+      "k": "utility",
+      "label": "Utility"
+    },
+    {
+      "k": "game",
+      "label": "Games"
+    },
+    {
+      "k": "social",
+      "label": "Social"
+    },
+    {
+      "k": "ai",
+      "label": "AI"
+    },
+    {
+      "k": "weird",
+      "label": "Weird"
+    }
+  ],
+  "master_dna": "═══ SPECTRE DESIGN DNA v2 (PRODUCTION-ACCURATE) ═══\nReverse-engineered from production source code. Paste at the TOP of every one-shot prompt.\n\n╔═ STACK (matches the original) ════════════════╗\n  React 19 + Vite + Tailwind v4 (CSS-first @theme — NO tailwind.config.js)\n  + shadcn/ui (style: \"new-york\") + lucide-react icons\n  + tw-animate-css plugin\n  + class-variance-authority + tailwind-merge + clsx (the cn() utility)\n\n╔═ FONTS — Google Fonts <link> tags required ═════╗\n  Space Grotesk (400, 500, 600, 700) — display + body\n  JetBrains Mono (400, 500, 700) — all uppercase chrome, labels, mono numerics\n  NO Anton. NO Geist. The original uses Space Grotesk for hero numerics.\n\n╔═ paste this block into src/styles.css (or globals.css) ═══════════════════════════════╗\n\n@import \"tailwindcss\" source(none);\n@source \"../src\";\n@import \"tw-animate-css\";\n\n@custom-variant dark (&:is(.dark *));\n\n@theme inline {\n  --radius-sm: calc(var(--radius) - 4px);\n  --radius-md: calc(var(--radius) - 2px);\n  --radius-lg: var(--radius);\n  --radius-xl: calc(var(--radius) + 4px);\n  --color-background: var(--background);\n  --color-foreground: var(--foreground);\n  --color-card: var(--card);\n  --color-card-foreground: var(--card-foreground);\n  --color-popover: var(--popover);\n  --color-popover-foreground: var(--popover-foreground);\n  --color-primary: var(--primary);\n  --color-primary-foreground: var(--primary-foreground);\n  --color-secondary: var(--secondary);\n  --color-secondary-foreground: var(--secondary-foreground);\n  --color-muted: var(--muted);\n  --color-muted-foreground: var(--muted-foreground);\n  --color-accent: var(--accent);\n  --color-accent-foreground: var(--accent-foreground);\n  --color-destructive: var(--destructive);\n  --color-destructive-foreground: var(--destructive-foreground);\n  --color-border: var(--border);\n  --color-input: var(--input);\n  --color-ring: var(--ring);\n  --color-toxic: var(--toxic);\n  --color-toxic-foreground: var(--toxic-foreground);\n  --color-toxic-glow: var(--toxic-glow);\n  --color-danger: var(--danger);\n  --color-warning: var(--warning);\n  --color-surface: var(--surface);\n  --color-surface-elevated: var(--surface-elevated);\n  --font-display: \"Space Grotesk\", system-ui, sans-serif;\n  --font-mono: \"JetBrains Mono\", ui-monospace, monospace;\n}\n\n:root,\n.dark {\n  --radius: 0.75rem;\n  --background: oklch(0.12 0.015 160);          /* #020704 */\n  --foreground: oklch(0.96 0.02 145);           /* #EAF6EA */\n  --surface: oklch(0.16 0.02 160);              /* #06100A */\n  --surface-elevated: oklch(0.20 0.025 160);    /* #0B1A12 */\n  --card: oklch(0.16 0.02 160);\n  --card-foreground: oklch(0.96 0.02 145);\n  --popover: oklch(0.16 0.02 160);\n  --popover-foreground: oklch(0.96 0.02 145);\n  --toxic: oklch(0.88 0.28 142);                /* #40FF2F — toxic slime green */\n  --toxic-foreground: oklch(0.10 0.02 160);     /* #000502 */\n  --toxic-glow: oklch(0.92 0.30 140);           /* #54FF00 */\n  --primary: oklch(0.88 0.28 142);\n  --primary-foreground: oklch(0.10 0.02 160);\n  --secondary: oklch(0.22 0.03 160);            /* #0D1F16 */\n  --secondary-foreground: oklch(0.96 0.02 145);\n  --muted: oklch(0.20 0.02 160);                /* #0E1913 */\n  --muted-foreground: oklch(0.65 0.04 150);     /* #7E9682 */\n  --accent: oklch(0.30 0.08 145);               /* #0D3811 */\n  --accent-foreground: oklch(0.96 0.02 145);\n  --destructive: oklch(0.65 0.28 25);           /* #FF0022 */\n  --destructive-foreground: oklch(0.98 0 0);\n  --danger: oklch(0.65 0.28 25);\n  --warning: oklch(0.82 0.22 75);               /* #FFA900 */\n  --border: oklch(0.28 0.04 150 / 60%);\n  --input: oklch(0.22 0.03 160);\n  --ring: oklch(0.88 0.28 142);\n  --gradient-toxic: linear-gradient(135deg, oklch(0.88 0.28 142), oklch(0.78 0.25 160));\n  --gradient-burn: linear-gradient(90deg, oklch(0.88 0.28 142) 0%, oklch(0.85 0.22 95) 50%, oklch(0.65 0.28 25) 100%);\n  --gradient-bg: radial-gradient(ellipse at top, oklch(0.18 0.05 150 / 80%), transparent 60%), radial-gradient(ellipse at bottom, oklch(0.15 0.04 160 / 60%), transparent 70%);\n  --shadow-toxic: 0 0 40px -8px oklch(0.88 0.28 142 / 60%), 0 0 80px -20px oklch(0.88 0.28 142 / 40%);\n  --shadow-toxic-sm: 0 0 20px -4px oklch(0.88 0.28 142 / 50%);\n  --shadow-danger: 0 0 30px -6px oklch(0.65 0.28 25 / 60%);\n}\n\n@layer base {\n  * { border-color: var(--color-border); }\n  html { color-scheme: dark; }\n  body {\n    background-color: var(--color-background);\n    color: var(--color-foreground);\n    background-image: var(--gradient-bg);\n    background-attachment: fixed;\n    font-family: var(--font-display);\n    -webkit-font-smoothing: antialiased;\n  }\n  /* Whole-page scanline overlay */\n  body::before {\n    content: \"\"; position: fixed; inset: 0; pointer-events: none;\n    background: repeating-linear-gradient(0deg, transparent 0, transparent 3px, oklch(0.88 0.28 142 / 2%) 3px, oklch(0.88 0.28 142 / 2%) 4px);\n    z-index: 100; mix-blend-mode: overlay;\n  }\n}\n\n@layer utilities {\n  .text-glow { text-shadow: 0 0 10px oklch(0.88 0.28 142 / 80%), 0 0 30px oklch(0.88 0.28 142 / 50%), 0 0 60px oklch(0.88 0.28 142 / 30%); }\n  .text-glow-sm { text-shadow: 0 0 8px oklch(0.88 0.28 142 / 70%), 0 0 16px oklch(0.88 0.28 142 / 40%); }\n  .text-glow-danger { text-shadow: 0 0 10px oklch(0.65 0.28 25 / 80%), 0 0 30px oklch(0.65 0.28 25 / 50%); }\n  .border-glow { box-shadow: var(--shadow-toxic-sm); }\n  .bg-grid { background-image: linear-gradient(oklch(0.88 0.28 142 / 6%) 1px, transparent 1px), linear-gradient(90deg, oklch(0.88 0.28 142 / 6%) 1px, transparent 1px); background-size: 32px 32px; }\n  .font-mono { font-family: var(--font-mono); }\n  .font-display { font-family: var(--font-display); }\n}\n\n/* === KEYFRAMES (all four are required) === */\n@keyframes glitch {\n  0%,100% { transform: translate(0); filter: hue-rotate(0deg); opacity: 1; }\n  10% { transform: translate(-4px,2px) skewX(8deg); filter: hue-rotate(90deg); clip-path: polygon(0 10%, 100% 10%, 100% 30%, 0 30%); }\n  20% { transform: translate(6px,-2px) skewX(-6deg); filter: hue-rotate(-60deg) saturate(2); clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); }\n  35% { transform: translate(-2px,4px); filter: invert(1) hue-rotate(180deg); }\n  50% { transform: translate(8px,0) scale(1.05,0.9); filter: hue-rotate(120deg); opacity: 0.7; }\n  70% { transform: translate(-6px,-3px) skewY(4deg); filter: contrast(2); opacity: 0.4; }\n  85% { transform: translate(2px,8px) scale(0.8); opacity: 0.2; }\n  100% { transform: translate(0) scale(0); opacity: 0; }\n}\n.animate-glitch-out { animation: glitch 0.6s steps(8, end) forwards; }\n\n@keyframes pulse-glow {\n  0%,100% { text-shadow: 0 0 10px oklch(0.88 0.28 142 / 80%), 0 0 30px oklch(0.88 0.28 142 / 50%), 0 0 60px oklch(0.88 0.28 142 / 30%); }\n  50% { text-shadow: 0 0 20px oklch(0.92 0.30 140 / 100%), 0 0 50px oklch(0.92 0.30 140 / 70%), 0 0 100px oklch(0.92 0.30 140 / 50%); }\n}\n.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }\n\n@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }\n.animate-float { animation: float 4s ease-in-out infinite; }\n\n@keyframes flicker { 0%,100% { opacity: 1; } 50% { opacity: 0.92; } 52% { opacity: 0.7; } 54% { opacity: 1; } }\n.animate-flicker { animation: flicker 6s infinite; }\n\n@keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }\n.animate-scan { animation: scan 8s linear infinite; }\n\n╔═ END styles.css ═══╗\n\n╔═ SIGNATURE COMPONENTS (4 required, build them this way) ═════════════════╗\n\n[1] HERO BURN CARD — the giant centerpiece number\n  - Wrapper: <section class=\"relative mb-8 overflow-hidden rounded-3xl border border-toxic/30 bg-surface/40 p-6 backdrop-blur-sm\">\n  - Two blur orbs absolutely positioned (-left-16 -top-16, -bottom-20 -right-10) with bg-toxic/20 + blur-3xl\n  - bg-grid overlay (opacity-40)\n  - Top label: <Activity class=\"size-3\"/> + JetBrains Mono 10px uppercase tracking-[0.3em] text-toxic/80\n  - Hero number: font-display text-7xl font-bold leading-none tracking-tighter text-toxic\n    + classes: animate-pulse-glow animate-flicker  (BOTH — non-negotiable)\n    + small dollar sign: text-3xl align-top text-toxic/70\n    + cents: font-mono text-2xl text-toxic/60\n  - Meta row: pill chip + slash count + yearly figure (mono 11px tracking-widest)\n  - BurnMeter component below\n\n[2] BURN METER — segmented gradient with sweep\n  - h-3 rounded-full border border-toxic/20 bg-background/80\n  - Inner grid backing: repeating-linear-gradient(90deg, transparent 0 8px, var(--color-toxic) 8px 9px) at 15% opacity\n  - Fill div: width=pct%, background: var(--gradient-burn), box-shadow: 0 0 16px var(--toxic), inset 0 0 8px white/30%\n  - Sweep highlight: w-12 -skew-x-12 with white/30 gradient, animation: scan 2.5s linear infinite\n  - Critical (>=75%) = swap to var(--danger) for color/shadow + text-glow-danger\n\n[3] LIST ITEM (GhostCard) — the killable row\n  - rounded-xl border border-toxic/20 bg-surface/80 p-4 backdrop-blur-sm\n  - Hover: border-toxic/60 + shadow-[0_0_25px_-8px_var(--toxic)]\n  - Top scanline: absolute h-px bg-gradient-to-r from-transparent via-toxic to-transparent\n  - Left chip: size-12 rounded-lg bg-toxic/10 ring-1 ring-toxic/30\n    + Ghost icon with animate-float + text-glow-sm\n    + Status dot: -right-1 -top-1 size-3, double-layered (animate-ping outer + solid inner)\n  - Middle: Space Grotesk semibold name + JetBrains Mono mono uppercase price/freq\n  - Right: Skull button (size-10 rounded-lg border border-danger/30 bg-danger/5 text-danger\n    Hover: border-danger bg-danger/20 + shadow-[0_0_20px_-4px_var(--danger)])\n  - Click triggers .animate-glitch-out (600ms) before remove\n\n[4] PRIMARY CTA — the giant pill button\n  - h-14 w-full rounded-xl bg-toxic font-mono text-base font-bold uppercase tracking-widest text-toxic-foreground\n  - shadow-[0_0_30px_-4px_var(--toxic)]\n  - Hover: bg-toxic-glow + scale-[1.02] + shadow-[0_0_50px_-4px_var(--toxic-glow)]\n  - + Plus icon that rotates 90deg on hover\n\n╔═ HEADER PATTERN ═══╗\n  Brand chip: size-9 rounded-lg border border-toxic/40 bg-toxic/10 + Ghost icon (text-toxic + text-glow-sm)\n  Brand text: font-display text-sm font-bold tracking-tight ABOVE\n              font-mono text-[10px] uppercase tracking-[0.3em] text-toxic\n  Right pill: rounded-full border border-toxic/30 bg-surface/60 px-2.5 py-1 backdrop-blur\n              + Radio icon (animate-pulse text-toxic) + \"Live\" mono uppercase tracking-widest\n\n╔═ SECTION HEADER ═══╗\n  font-mono text-[10px] uppercase tracking-[0.3em]\n  Left: text-muted-foreground label (\"Active Ghosts\")\n  Right: text-toxic count badge (\"[06]\" — zero-padded in brackets)\n\n╔═ ICONOGRAPHY (lucide-react ONLY) ═══╗\n  Ghost  = brand mark\n  Skull  = destructive action ONLY\n  Activity / pulse-line = data/metric label\n  Flame  = burn/consumption\n  Radio  = \"Live\" indicator\n  Zap    = active/derived stat\n  TrendingDown / Sparkles = the LifeLeak warning card\n  Plus   = add/summon (always rotates 90deg on hover)\n\n╔═ VOICE & COPY (mandatory translations) ═══╗\n  \"Add Item\"        → \"Summon [Thing]\" / \"+ ADD GHOST\"\n  \"Active Items\"    → \"Active [theme noun]\" (Ghosts/Haunts/Vigils/Wails/Sigils)\n  \"Progress Bar\"    → \"[Theme] Meter\" (Burn/Haunt/Void/Rest/Power/Curse Strength)\n  \"Delete\"          → \"Banish\" / \"Kill\" / \"Break Curse\" / \"Exorcise\"\n  \"Settings\"        → \"The Lair\" / \"The Crypt\"\n  \"Profile\"         → \"Your Spectre\"\n  \"Submit\"          → \"Bind [Thing]\"\n  Pluralization is conditional (1 ghost, 2 ghosts).\n  Footer signature: \"<Brand> v<X>.<NNN> // <Tagline>\"\n\n╔═ MOBILE LAYOUT ═══╗\n  <main class=\"relative mx-auto flex min-h-screen w-full max-w-md flex-col px-5 pb-32 pt-8\">\n  Always max-w-md. Always pb-32. Always px-5 pt-8.\n\n╔═ PWA ═══╗\n  display: standalone | theme-color: oklch(0.12 0.015 160) → #020704 | dark mode only\n\n═══ END DNA v2 ═══"
+}

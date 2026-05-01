@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>30 Apps · 30 Days — 2/30 shipped</title>
+<meta name="description" content="Following the Spectre design DNA across 30 apps in 30 days. 2 done, 28 remaining. Vespers is up next." />
+<link rel="canonical" href="https://wretcher-30apps.netlify.app/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="30 Apps · 30 Days — 2/30 shipped" />
+<meta property="og:description" content="Following the Spectre design DNA across 30 apps in 30 days. 2 done, 28 remaining. Vespers is up next." />
+<meta property="og:image" content="https://wretcher-30apps.netlify.app/cards/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="675" />
+<meta property="og:url" content="https://wretcher-30apps.netlify.app/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="30 Apps · 30 Days — 2/30 shipped" />
+<meta name="twitter:description" content="Following the Spectre design DNA across 30 apps in 30 days. 2 done, 28 remaining. Vespers is up next." />
+<meta name="twitter:image" content="https://wretcher-30apps.netlify.app/cards/og-default.png" />
+<meta name="theme-color" content="#020704" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  color-scheme: dark;
+  --background: oklch(0.12 0.015 160);
+  --foreground: oklch(0.96 0.02 145);
+  --surface: oklch(0.16 0.02 160);
+  --surface-2: oklch(0.20 0.025 160);
+  --toxic: oklch(0.88 0.28 142);
+  --toxic-fg: oklch(0.10 0.02 160);
+  --toxic-glow: oklch(0.92 0.30 140);
+  --muted-fg: oklch(0.65 0.04 150);
+  --danger: oklch(0.65 0.28 25);
+  --warning: oklch(0.82 0.22 75);
+  --border: oklch(0.28 0.04 150 / 60%);
+  --gradient-burn: linear-gradient(90deg, oklch(0.88 0.28 142) 0%, oklch(0.85 0.22 95) 50%, oklch(0.65 0.28 25) 100%);
+  --gradient-bg: radial-gradient(ellipse at top, oklch(0.18 0.05 150 / 80%), transparent 60%), radial-gradient(ellipse at bottom, oklch(0.15 0.04 160 / 60%), transparent 70%);
+  --shadow-toxic: 0 0 40px -8px oklch(0.88 0.28 142 / 60%);
+  --shadow-toxic-sm: 0 0 20px -4px oklch(0.88 0.28 142 / 50%);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--background); color: var(--foreground); font-family: 'Space Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body {
+  background-image: var(--gradient-bg);
+  background-attachment: fixed;
+  padding: 32px 18px 80px;
+  max-width: 920px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent 0, transparent 3px, oklch(0.88 0.28 142 / 2%) 3px, oklch(0.88 0.28 142 / 2%) 4px);
+  z-index: 100; mix-blend-mode: overlay;
+}
+a { color: var(--toxic); text-decoration: none; border-bottom: 1px dotted oklch(0.88 0.28 142 / 50%); }
+a:hover { color: var(--toxic-glow); border-bottom-color: var(--toxic-glow); }
+.font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+/* Animations */
+@keyframes pulse-glow {
+  0%,100% { text-shadow: 0 0 10px oklch(0.88 0.28 142 / 80%), 0 0 30px oklch(0.88 0.28 142 / 50%), 0 0 60px oklch(0.88 0.28 142 / 30%); }
+  50% { text-shadow: 0 0 20px oklch(0.92 0.30 140 / 100%), 0 0 50px oklch(0.92 0.30 140 / 70%), 0 0 100px oklch(0.92 0.30 140 / 50%); }
+}
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+@keyframes flicker { 0%,100% { opacity: 1; } 50% { opacity: 0.92; } 52% { opacity: 0.7; } 54% { opacity: 1; } }
+.animate-flicker { animation: flicker 6s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes scan-sweep { 0% { left: -10%; } 100% { left: 110%; } }
+@keyframes ping { 75%,100% { transform: scale(2); opacity: 0; } }
+
+/* Header */
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; border: none; }
+.brand:hover { text-decoration: none; }
+.ghost-chip { width: 40px; height: 40px; border-radius: 8px; border: 1px solid oklch(0.88 0.28 142 / 40%); background: oklch(0.88 0.28 142 / 10%); display: flex; align-items: center; justify-content: center; }
+.brand-name { color: var(--foreground); font-size: 16px; font-weight: 700; letter-spacing: -0.025em; line-height: 1; }
+.brand-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--toxic); margin-top: 4px; }
+.live-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid oklch(0.88 0.28 142 / 30%); background: oklch(0.16 0.02 160 / 60%); backdrop-filter: blur(8px); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted-fg); }
+.live-pill .radio { width: 8px; height: 8px; border-radius: 50%; background: var(--toxic); animation: pulse 2s infinite; }
+
+.icn { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+footer { margin-top: 40px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: oklch(0.65 0.04 150 / 70%); letter-spacing: 0.3em; text-transform: uppercase; }
+
+</style>
+</head>
+<body>
+<header class="head">
+  <a href="/" class="brand">
+    <div class="ghost-chip">
+      <svg class="icn" style="stroke:var(--toxic);width:22px;height:22px;" viewBox="0 0 24 24" stroke-width="1.5"><path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v12l3-3 2 2 3-3 3 3 2-2 3 3V10a8 8 0 0 0-8-8z"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">30 Apps · 30 Days</div>
+      <div class="brand-sub">@wretcher · spectre tracker</div>
+    </div>
+  </a>
+  <div class="live-pill"><span class="radio"></span>Live</div>
+</header>
+
+
+<section style="position:relative;overflow:hidden;border:1px solid oklch(0.88 0.28 142 / 30%);background:oklch(0.16 0.02 160 / 60%);backdrop-filter:blur(8px);border-radius:24px;padding:28px;margin-bottom:24px;">
+  <div style="position:relative;z-index:1;">
+    <div style="display:flex;align-items:center;gap:8px;font-family:JetBrains Mono,monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.3em;color:oklch(0.88 0.28 142 / 80%);">▸ Campaign Progress</div>
+    <div class="animate-pulse-glow animate-flicker" style="margin-top:14px;font-size:88px;font-weight:700;line-height:1;letter-spacing:-0.03em;color:var(--toxic);">02<span style="font-size:36px;color:oklch(0.88 0.28 142 / 70%);margin:0 6px 0 4px;">/</span><span style="font-family:JetBrains Mono,monospace;font-size:28px;color:oklch(0.88 0.28 142 / 65%);font-weight:400;">30</span></div>
+    <div style="margin-top:16px;display:flex;align-items:center;gap:10px;font-family:JetBrains Mono,monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.15em;color:var(--muted-fg);flex-wrap:wrap;">
+      <span style="padding:4px 10px;border-radius:999px;background:oklch(0.88 0.28 142 / 12%);color:var(--toxic);">2 ghosts bound</span>
+      <span>· 28 remaining</span>
+    </div>
+    <div style="margin-top:22px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;font-family:JetBrains Mono,monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.15em;margin-bottom:8px;">
+        <span style="color:var(--muted-fg);">Burn Meter</span>
+        <span style="font-weight:700;color:var(--toxic);">7%</span>
+      </div>
+      <div style="position:relative;height:14px;overflow:hidden;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 20%);background:oklch(0.12 0.015 160 / 80%);">
+        <div style="position:relative;height:100%;border-radius:999px;background:var(--gradient-burn);width:7%;box-shadow:0 0 16px oklch(0.88 0.28 142 / 80%), inset 0 0 8px oklch(1 0 0 / 30%);"></div>
+      </div>
+    </div>
+    <a href="/day-03-vespers.html" style="text-decoration:none;border:none;color:inherit;">
+  <div style="margin-top:18px;padding:14px;border-radius:14px;border:1px solid oklch(0.88 0.28 142 / 30%);background:oklch(0.20 0.025 160 / 60%);display:flex;align-items:center;gap:14px;">
+    <div style="width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 12%);border:1px solid oklch(0.88 0.28 142 / 40%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;">03</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;color:oklch(0.88 0.28 142 / 60%);margin-top:2px;">NEXT</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.3em;color:var(--toxic);">Up Next</div>
+      <div style="font-size:18px;font-weight:600;margin-top:2px;letter-spacing:-0.01em;">Vespers <span style="color:var(--muted-fg);font-weight:400;font-size:13px;font-family:JetBrains Mono,monospace;">· Lovable</span></div>
+      <div style="font-size:12px;color:var(--muted-fg);font-family:JetBrains Mono,monospace;margin-top:2px;">Sleep tracker for the unrested</div>
+    </div>
+  </div>
+</a>
+  </div>
+</section>
+
+<section>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-family:JetBrains Mono,monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.3em;color:var(--muted-fg);">
+    <span style="color:var(--toxic);">★ All 30 Apps</span>
+    <span style="color:var(--toxic);">[30]</span>
+  </div>
+  <a class="app-link" href="/day-01-ghostly.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:var(--toxic);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic-fg);line-height:1;letter-spacing:-0.02em;">01</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.10 0.02 160 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Ghostly</h3>
+        <span style="background:var(--toxic);color:var(--toxic-fg);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Done</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Subscription burn tracker — the genesis</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">utility</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Lovable</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-02-phantom.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:var(--toxic);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic-fg);line-height:1;letter-spacing:-0.02em;">02</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.10 0.02 160 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Phantom</h3>
+        <span style="background:var(--toxic);color:var(--toxic-fg);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Done</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">The habits that haunt you</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">utility</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Lovable</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-03-vespers.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">03</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Vespers</h3>
+        <span style="background:oklch(0.88 0.28 142 / 12%);color:var(--toxic);border:1px solid var(--toxic);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Up Next</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Sleep tracker for the unrested</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">utility</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Lovable</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-04-hollow.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">04</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Hollow</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Calorie &amp; macro void tracker</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">utility</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Lovable</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-05-wraith.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">05</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Wraith</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Workout logger for the shadow self</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">utility</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Lovable</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-06-vapor.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">06</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Vapor</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Mood tracker for misty minds</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">utility</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">v0</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-07-witching.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">07</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Witching</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Cycle tracker by moon phase</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">utility</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">v0</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-08-liminal.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">08</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Liminal</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Pomodoro for the threshold-walker</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">utility</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Bolt</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-09-crypt.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">09</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Crypt</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Notes sealed in the dark</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">utility</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Lovable</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-10-banshee.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">10</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Banshee</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Reminders that scream</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">utility</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Bolt</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-11-hex.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">11</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Hex</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Password vault under a curse</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">utility</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Lovable</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-12-vigil.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">12</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Vigil</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Birthdays &amp; anniversaries — kept watch</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">utility</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">v0</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-13-threshold.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">13</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Threshold</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Goal tracker — the doorway counts</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">utility</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">v0</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-14-trace.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">14</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Trace</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Travel trail — every footstep recorded</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">utility</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">v0</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-15-reaper.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">15</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Reaper</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Debt payoff — collecting souls</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">utility</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Lovable</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-16-ouija.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">16</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Ouija</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Decision oracle — let the spirits choose</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">game</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Bolt</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-17-glyph.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">17</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Glyph</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Daily rune puzzle — decode the symbol</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">game</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Bolt</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-18-possessed.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">18</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Possessed</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Idle haunted house — your spirits work for you</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">game</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Bolt</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-19-catacomb.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">19</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Catacomb</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Text adventure dungeon crawler</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">game</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Replit</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-20-vestige.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">20</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Vestige</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Memory match — pair the apparitions</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">game</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">v0</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-21-séance.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">21</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Séance</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Anonymous group chat — gather the circle</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">social</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Replit</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-22-whisper.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">22</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Whisper</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Anonymous confessions feed</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">social</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Replit</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-23-echo.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">23</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Echo</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Voice notes social — speak into the void</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">social</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Replit</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-24-apparition.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">24</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Apparition</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Photo journal — fleeting visions</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">social</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">v0</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-25-arcana.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">25</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Arcana</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">AI tarot reader — the cards know</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">ai</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Replit</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-26-augur.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">26</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Augur</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">AI horoscope — read the omens daily</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">ai</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Replit</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-27-haunting.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">27</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Haunting</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">AI ghost story generator — write your own dread</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">ai</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Replit</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-28-medium.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">28</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Medium</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">AI dream interpreter — channel the night</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">ai</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Replit</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-29-geist.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">29</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Geist</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Fake EMF ghost detector — phone sensor party trick</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">weird</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Bolt</span>
+      </div>
+    </div>
+  </div>
+</a><a class="app-link" href="/day-30-requiem.html" style="text-decoration:none;border:none;display:block;">
+  <div class="app-card" style="position:relative;overflow:hidden;background:oklch(0.16 0.02 160 / 80%);border:1px solid oklch(0.88 0.28 142 / 20%);border-radius:16px;padding:16px;backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--toxic), transparent);opacity:0.6;"></div>
+    <div style="min-width:52px;width:52px;height:52px;border-radius:10px;background:oklch(0.88 0.28 142 / 10%);border:1px solid oklch(0.88 0.28 142 / 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-size:20px;font-weight:700;color:var(--toxic);line-height:1;letter-spacing:-0.02em;">30</div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:oklch(0.88 0.28 142 / 60%);margin-top:3px;">DAY</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 style="font-size:17px;font-weight:600;color:var(--foreground);margin:0;letter-spacing:-0.01em;">Requiem</h3>
+        <span style="background:oklch(0.20 0.025 160);color:var(--muted-fg);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Pending</span>
+      </div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted-fg);margin:4px 0 8px;text-transform:uppercase;letter-spacing:0.1em;">Tombstone &amp; epitaph generator — write your own goodbye</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="padding:2px 8px;border-radius:999px;background:oklch(0.88 0.28 142 / 10%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">weird</span>
+        <span style="padding:2px 8px;border-radius:999px;border:1px solid oklch(0.88 0.28 142 / 30%);color:var(--toxic);font-family:JetBrains Mono,monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600;">Bolt</span>
+      </div>
+    </div>
+  </div>
+</a>
+</section>
+
+<footer>
+  <div>30 Apps · 30 Days · Spectre Tracker</div>
+  <div style="margin-top:6px;color:oklch(0.65 0.04 150 / 50%);">Hunt your ghosts · Last sync 58m ago</div>
+</footer>
+</body>
+</html>
