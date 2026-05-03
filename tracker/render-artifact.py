@@ -500,6 +500,27 @@ document.querySelectorAll('[data-copy-layout]').forEach(btn => {{
   }};
 }});
 
+document.querySelectorAll('[data-copy-hook]').forEach(btn => {{
+  btn.onclick = () => {{
+    const day = parseInt(btn.dataset.copyHook);
+    const app = STATE.apps.find(a => a.day === day);
+    copyText(app.hook || '', btn);
+  }};
+}});
+document.querySelectorAll('[data-copy-caption]').forEach(btn => {{
+  btn.onclick = () => {{
+    const day = parseInt(btn.dataset.copyCaption);
+    const app = STATE.apps.find(a => a.day === day);
+    copyText(app.caption || '', btn);
+  }};
+}});
+document.querySelectorAll('[data-copy-pinned]').forEach(btn => {{
+  btn.onclick = () => {{
+    const day = parseInt(btn.dataset.copyPinned);
+    const app = STATE.apps.find(a => a.day === day);
+    copyText(app.pinned || '', btn);
+  }};
+}});
 // Day-grid cells scroll to corresponding app
 document.querySelectorAll('.day-cell').forEach(cell => {{
   cell.onclick = () => {{
@@ -640,6 +661,56 @@ def render_app_card(a: dict) -> str:
     actions.append(f'<button class="btn" data-toggle="{day}">▼ View Prompt</button>')
     actions.append(f'<button class="btn" data-copy-full="{day}">⎘ Copy Full Prompt</button>')
 
+    # Build hook block (CapCut hook text + optional Bolt warning)
+    if a.get('hook'):
+        bolt_warning = (
+            '<div style="margin-top:8px;font-size:11px;font-weight:700;'
+            'letter-spacing:0.1em;color:oklch(0.88 0.28 80);text-transform:uppercase;">'
+            '⚡ USE BOLT FOR THIS ONE</div>'
+        ) if a.get('builder_note') == 'Bolt' else ''
+        hook_block = (
+            '<div style="background:oklch(0.88 0.28 142 / 8%);border:1px solid oklch(0.88 0.28 142 / 25%);'
+            'border-radius:10px;padding:12px 14px;margin-bottom:12px;">'
+            '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;text-transform:uppercase;'
+            'letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">'
+            '<span>📱 CapCut Hook Text</span>'
+            f'<button class="btn" data-copy-hook="{day}">⎘ Copy Hook</button>'
+            '</div>'
+            f'<div style="font-size:14px;font-weight:600;color:oklch(0.88 0.28 142);line-height:1.5;">{esc(a["hook"])}</div>'
+            f'{bolt_warning}'
+            '</div>'
+        )
+    else:
+        hook_block = ''
+
+    # Build caption block (post caption + pinned comment)
+    caption_parts = []
+    if a.get('caption'):
+        caption_parts.append(
+            '<div style="background:oklch(0.6 0.18 260 / 8%);border:1px solid oklch(0.6 0.18 260 / 25%);'
+            'border-radius:10px;padding:12px 14px;margin-bottom:8px;">'
+            '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;text-transform:uppercase;'
+            'letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">'
+            '<span>\U0001f4dd Post Caption</span>'
+            f'<button class="btn" data-copy-caption="{day}">\u2398 Copy</button>'
+            '</div>'
+            f'<div style="font-size:13px;color:var(--foreground);line-height:1.6;">{esc(a["caption"])}</div>'
+            '</div>'
+        )
+    if a.get('pinned'):
+        caption_parts.append(
+            '<div style="background:oklch(0.6 0.18 260 / 8%);border:1px solid oklch(0.6 0.18 260 / 25%);'
+            'border-radius:10px;padding:12px 14px;margin-bottom:12px;">'
+            '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;text-transform:uppercase;'
+            'letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">'
+            '<span>\U0001f4ac Pinned Comment</span>'
+            f'<button class="btn" data-copy-pinned="{day}">\u2398 Copy</button>'
+            '</div>'
+            f'<div style="font-size:13px;color:var(--foreground);line-height:1.6;">{esc(a["pinned"])}</div>'
+            '</div>'
+        )
+    caption_block = ''.join(caption_parts)
+
     return f"""<div class="app {status}" data-day="{day}" data-category="{esc(a['category'])}" data-status="{status}">
   <div class="app-row">
     <div class="{chip_cls}">
@@ -667,58 +738,12 @@ def render_app_card(a: dict) -> str:
   <div class="app-actions">
     {''.join(actions)}
   </div>
+  {hook_block}
+  {caption_block}
   <div class="expanded-content">
     <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
-      <span>Full one-shot prompt · DNA + app spec</span>
-      <button class="btn" data-copy-layout="{day}">⎘ Copy Prompt</button>
-    </div>
-    <pre>{esc(a['layout'])}</pre>
-  </div>
-</div>"""
-
-
-def main():
-    if not STATE_PATH.exists():
-        print(f"ERROR: state file missing at {STATE_PATH}", file=sys.stderr)
-        sys.exit(1)
-    with STATE_PATH.open("r", encoding="utf-8") as f:
-        state = json.load(f)
-    out = render(state)
-    OUT_PATH.write_text(out, encoding="utf-8")
-    print(f"Wrote artifact: {OUT_PATH} ({len(out):,} bytes)")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
-e=sys.stderr)
-        sys.exit(1)
-    with STATE_PATH.open("r", encoding="utf-8") as f:
-        state = json.load(f)
-    out = render(state)
-    OUT_PATH.write_text(out, encoding="utf-8")
-    print(f"Wrote artifact: {OUT_PATH} ({len(out):,} bytes)")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
-'category'])}</span>
-        <span class="builder-chip">{esc(a['builder'])}</span>
-        {f'<span class="lang-chip">{esc(a["language"])}</span>' if a.get('language') else ''}
-        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted-fg);letter-spacing:0.1em;">{esc(a.get('why',''))}</span>
-      </div>
-      {render_topics(a)}
-    </div>
-  </div>
-  {detail_block}
-  <div class="app-actions">
-    {''.join(actions)}
-  </div>
-  <div class="expanded-content">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted-fg);display:flex;justify-content:space-between;align-items:center;">
-      <span>Full one-shot prompt · DNA + app spec</span>
-      <button class="btn" data-copy-layout="{day}">⎘ Copy Prompt</button>
+      <span>Full one-shot prompt</span>
+      <button class="btn" data-copy-layout="{day}">\u2398 Copy Prompt</button>
     </div>
     <pre>{esc(a['layout'])}</pre>
   </div>

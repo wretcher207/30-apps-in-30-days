@@ -1,5 +1,5 @@
 {
-  "last_synced": "2026-05-01T13:01:58.195373+00:00",
+  "last_synced": "2026-05-02T13:02:37.662198+00:00",
   "user": "wretcher207",
   "total": 30,
   "completed": 2,
@@ -13,6 +13,9 @@
       "why": "Day 1 — the prototype that defined the Spectre DNA",
       "layout": "Build a mobile first web app called \"Ghostly — Subscription Tracker\"\nUI/UX: dark mode only. Cyber neon — deep blacks, toxic slime green accents. Hero shows a massive glowing monthly burn total front and center.\n\nCore features:\n1. \"Summon a Ghost\" button — enter name, price, frequency (monthly/yearly/weekly)\n2. Active ghost list with floating ghost icons and price per month\n3. \"Banish\" button on each that triggers a glitch-out animation before deleting\n4. Burn Meter progress bar that fills and shifts from green to red as spend climbs\n\nThe secret sauce: a \"LifeLeak\" card at the bottom — calculates how much the monthly total would compound to over 12 years at 7% interest. Make it glow danger red. Make it hurt to look at.\n\nUse shadcn components and Lucide icons. Make it look like a high end fintech app built in 2039.",
       "status": "done",
+      "hook": "I found $340/month I forgot I was paying for.",
+      "caption": "Built a subscription tracker on my phone while letting the dog out. It shows you what your subs compound to over 12 years at 7% interest. Not pretty. Link in bio. #buildinpublic #nocode #personalfinance #subscriptiontracker",
+      "pinned": "What's your actual monthly subscription total? Most people don't know off the top of their head. Drop it below.",
       "repo_url": "https://github.com/wretcher207/ghostly-burn-tracker",
       "repo_name": "ghostly-burn-tracker",
       "homepage": null,
@@ -33,6 +36,9 @@
       "why": "Auth + DB + daily check-ins",
       "layout": "Build a mobile first web app called \"Phantom — Habit Tracker\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows today's habit completion percentage with a glowing Haunt Meter.\n\nCore features:\n1. \"Summon Habit\" button — enter habit name and daily target\n2. Each habit is a \"Haunt\" — daily check-in builds a streak counter\n3. \"Break Curse\" button glitch-animates on delete\n4. Haunt Meter showing today's overall completion percentage\n\nThe secret sauce: a \"Days Lost\" card — total skipped check-ins multiplied by days remaining in the year. The number should sting.\n\nUse shadcn components and Lucide icons. Make it look like a high end productivity app built in 2039.",
       "status": "done",
+      "hook": "Missed 4 days. Still at 87%. Built an app that gets it.",
+      "caption": "Built a habit tracker that shows your consistency score, not just your streak. Miss a day. Still see your real average. 8 minutes on my phone. Link in bio. #buildinpublic #nocode #habittracker #selfimprovement",
+      "pinned": "Streaks break. Consistency doesn't have to. A 74% month still beats a broken streak from trying too hard.",
       "repo_url": "https://replit.com/@wretcher207",
       "repo_name": "phantom @ replit",
       "language": "JavaScript",
@@ -47,7 +53,10 @@
       "builder": "Lovable",
       "why": "Daily logs + chart + persistent storage",
       "layout": "Build a mobile first web app called \"Vespers — Sleep Tracker\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows last night's hours with a glowing Rest Meter.\n\nCore features:\n1. Log each night — time down, time up, hours auto-calculated\n2. 7-day area chart of sleep history\n3. Sleep rules (\"Active Vigils\") like \"no screens after 10pm\" with streak counters\n4. \"Break Vigil\" to delete a rule with glitch animation\n\nThe secret sauce: a \"Sleep Debt\" card — total hours under target over the last 30 days in danger red. You can't hide from the math.\n\nUse shadcn components and Lucide icons. Make it look like a high end wellness app built in 2039.",
-      "status": "next"
+      "status": "next",
+      "hook": "I tracked my sleep for a week. Did not like what I found.",
+      "caption": "Built a sleep journal that finds patterns in your worst nights. A week of data and it's already uncomfortable to look at. 8 min, iPhone. Link in bio. #buildinpublic #nocode #sleephealth #biohacking",
+      "pinned": "Check your worst sleep nights against your calendar. The patterns are almost always obvious in the first week."
     },
     {
       "day": 4,
@@ -57,7 +66,10 @@
       "builder": "Lovable",
       "why": "Food DB + daily aggregates + auth",
       "layout": "Build a mobile first web app called \"Hollow — Calorie Tracker\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows today's calorie total vs target with a Void Meter.\n\nCore features:\n1. \"Feed the Void\" button — log a meal with name and calories\n2. 3 macro rings (Protein / Carbs / Fat) using radial bar charts\n3. Each meal in a card list with a \"Banish\" button\n4. Running calorie deficit/surplus shown as a secondary hero number\n\nThe secret sauce: that secondary number — are you feeding the void, or are you the void? Make it hit different depending on which way it goes.\n\nUse shadcn components and Lucide icons. Make it look like a high end health app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "The Void Meter fills as you eat. You will feel it.",
+      "caption": "Built a calorie tracker that makes eating uncomfortable. The Void Meter fills as you log meals. Watching it fill is enough to make you put the fork down. 7 min, iPhone. Link in bio. #buildinpublic #nocode #calorietracking #nutrition #lovable",
+      "pinned": "The deficit/surplus number at the bottom is the one that hits. 'Are you feeding the void, or are you the void?' I felt that."
     },
     {
       "day": 5,
@@ -67,7 +79,10 @@
       "builder": "Lovable",
       "why": "Sets/reps/weight log + history",
       "layout": "Build a mobile first web app called \"Wraith — Workout Logger\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows today's total tonnage (total lbs lifted) with a Power Meter.\n\nCore features:\n1. \"Conjure Set\" button — log exercise, reps, and weight\n2. Muscle group pill row to tag the session (Chest / Back / Legs / Shoulders / Arms)\n3. Power Meter fills as volume builds during the session\n4. Each set in a card list with \"Banish Set\" button\n\nThe secret sauce: a \"Weekly Volume\" card comparing this week's tonnage to last week's. Toxic green if you're up, danger red if you're down.\n\nUse shadcn components and Lucide icons. Make it look like a high end fitness app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "It logs the sets you quit. Not just the ones you finished.",
+      "caption": "Built a workout logger that tracks the sets you quit on, not just the ones you finished. The ghost of every skipped rep is right there in the data. 8 min on my phone. Link in bio. #buildinpublic #nocode #fitness #workoutlog #lovable",
+      "pinned": "Logging what you didn't finish is more honest than logging your PRs. The shadow self doesn't lie."
     },
     {
       "day": 6,
@@ -77,7 +92,10 @@
       "builder": "v0",
       "why": "Visual chart-heavy with shadcn + Recharts",
       "layout": "Build a mobile first web app called \"Vapor — Mood Tracker\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows today's mood as a large glowing label — HEAVY / RESTLESS / STEADY / CHARGED / CLEAR.\n\nCore features:\n1. 5-state mood selector row with emoji — selected state pulses toxic green\n2. 30-day mood line chart with toxic green stroke\n3. Recent mood entries in cards with \"Disperse\" button\n4. Running mood average and trend arrow in the hero\n\nThe secret sauce: that trend arrow — is the mist lifting or thickening? One glance and you know which way you're headed.\n\nUse shadcn components and Lucide icons. Make it look like a high end mental health app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Two weeks of mood data. The pattern was uncomfortable.",
+      "caption": "Built a mood tracker that doesn't ask you to rate yourself 1-10. Logs emotional weather — fog, storm, clear, haunted. Two weeks of data and the patterns are obvious. 8 min, iPhone. Link in bio. #buildinpublic #nocode #mentalhealth #moodtracking #lovable",
+      "pinned": "Turns out my worst days cluster on Tuesdays after bad sleep. Completely invisible until the misty patterns showed it."
     },
     {
       "day": 7,
@@ -87,7 +105,10 @@
       "builder": "v0",
       "why": "Calendar visualization with rich SVG",
       "layout": "Build a mobile first web app called \"Witching — Cycle Tracker\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows current cycle day in a large SVG moon ring — today glows toxic, past days dim, future days faded.\n\nCore features:\n1. Symptom pill grid to log today — Cramps / Bloating / Mood Shift / Fatigue / Cravings\n2. Harvest Meter showing progress through current cycle\n3. Recent entries in cards with \"Uncast\" button and glitch animation\n4. Average cycle length calculated and displayed from logged history\n\nThe secret sauce: the app learns your rhythm over time. The more you log, the better it predicts what's coming.\n\nUse shadcn components and Lucide icons. Make it look like a high end wellness app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "A cycle tracker that doesn't look like a tampon ad. Finally.",
+      "caption": "Built a cycle tracker that aligns with moon phases. Dark mode only. No pink UI, no floral fonts, no wellness influencer energy. Just the data and the actual moon. 8 min on my phone. Link in bio. #buildinpublic #nocode #femtech #cycletracking #lovable",
+      "pinned": "Finally a cycle tracker that doesn't look like a tampon ad. Dark, minimal, and actually designed for adults."
     },
     {
       "day": 8,
@@ -97,7 +118,10 @@
       "builder": "Bolt",
       "why": "Timer + audio cues, fast iteration",
       "layout": "Build a mobile first web app called \"Liminal — Focus Timer\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows a large countdown with a circular SVG progress ring in toxic green.\n\nCore features:\n1. Config panel — focus length, break length, number of rounds\n2. \"Begin Crossing\" / \"Pause\" / \"End Session\" controls\n3. Round progress dots showing where you are in the full session\n4. Today's completed sessions in a card list below\n\nThe secret sauce: Web Audio API chime on session end — synthesized tone, no audio file needed. Timer flicker intensifies under 5 minutes. The crossing feels real.\n\nUse shadcn components and Lucide icons. Make it look like a high end productivity app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Found out I lose focus at exactly 22 minutes. Every time.",
+      "caption": "Built a Pomodoro timer that tracks your focus quality, not just time on task. The threshold — how long before you drift — is visible session by session. Mine starts degrading at 22 minutes. 8 min, iPhone. Link in bio. #buildinpublic #nocode #productivity #focusapp #lovable",
+      "pinned": "The threshold visualization is the part I didn't expect. You can see exactly where your focus breaks down every single time."
     },
     {
       "day": 9,
@@ -107,7 +131,10 @@
       "builder": "Lovable",
       "why": "Auth + encrypted notes + tagging",
       "layout": "Build a mobile first web app called \"Crypt — Encrypted Notes\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Landing shows a notes list with a search bar: \"EXHUME A MEMORY...\"\n\nCore features:\n1. \"Inter a Note\" button — title, body, and tags\n2. Notes list in cards with tag chips below each entry\n3. Tag filter chips above the list (scrollable row)\n4. \"Exhume Permanently\" as the delete action with glitch animation\n\nThe secret sauce: a Vault Meter at the bottom showing how full the crypt is. Notes are interred, not saved. The language should feel like burial throughout.\n\nUse shadcn components, Lucide icons, and Supabase for auth and encrypted storage. Make it look like a high end security app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "No account. No cloud. Nothing leaves your device. Ever.",
+      "caption": "Built a notes app that looks and feels like a burial vault. Local-first, no accounts, nothing leaves your device. Your thoughts sealed in the dark. 8 min on my phone. Link in bio. #buildinpublic #nocode #privacy #localfirst #e2ee",
+      "pinned": "No sync. No cloud. No company holding your notes. Everything sealed on your device exactly where it belongs."
     },
     {
       "day": 10,
@@ -117,7 +144,10 @@
       "builder": "Bolt",
       "why": "Notification + alarm sound, fast prototype",
       "layout": "Build a mobile first web app called \"Banshee — Reminder App\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows the next upcoming reminder with a live countdown as the hero number.\n\nCore features:\n1. \"Summon a Wail\" button — name, date/time, and repeat options\n2. Pending reminders in cards. Overdue rows glow danger red\n3. SVG 24-hour arc with ghost icons positioned at each reminder's time slot\n4. \"Silence\" button on each to dismiss with glitch animation\n\nThe secret sauce: overdue wail count shown in danger red in the hero. They're screaming at you. Every minute you ignore them, they get louder.\n\nUse shadcn components, Lucide icons, and Web Notifications API. Make it look like a high end productivity app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Your reminders are too polite. Built one that isn't.",
+      "caption": "Built a reminder app where notifications escalate the longer you ignore them. Starts quiet. Gets louder. Eventually screaming. The banshee does not stop until you act. 8 min, iPhone. Link in bio. #buildinpublic #nocode #productivity #timemanagement #lovable",
+      "pinned": "Reminder apps fail because they're polite. Banshee is not polite. It has made me a punctual person."
     },
     {
       "day": 11,
@@ -127,7 +157,10 @@
       "builder": "Lovable",
       "why": "Auth + encryption + vault",
       "layout": "Build a mobile first web app called \"Hex — Password Vault\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows a Curse Strength Meter — your overall password health at a glance.\n\nCore features:\n1. \"Forge a Sigil\" button — site, username, generated or custom password\n2. Per-entry strength indicator — weak sigils glow danger red, strong ones glow toxic green\n3. Search bar: \"DIVINE A SIGIL...\"\n4. \"Unbind\" to delete with glitch animation\n\nThe secret sauce: the vault auto-locks after 5 minutes idle. A countdown timer ticks at the bottom. When it hits zero — locked. Time is always running out.\n\nUse shadcn components, Lucide icons, and encrypted local storage. Make it look like a high end security app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Your passwords are on someone else's server. This one isn't.",
+      "caption": "Built a password vault that lives entirely on your device. No cloud. No company holding your keys. The curse is that you're responsible for your own security. 7 min, iPhone. Link in bio. #buildinpublic #nocode #privacy #cybersecurity #infosec",
+      "pinned": "Your passwords shouldn't live on someone else's server. Hex keeps them hexed to your device and nowhere else."
     },
     {
       "day": 12,
@@ -137,7 +170,10 @@
       "builder": "v0",
       "why": "Calendar + countdown, design-driven",
       "layout": "Build a mobile first web app called \"Vigil — Date Tracker\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows the next upcoming date with a glowing day countdown as the hero number.\n\nCore features:\n1. \"Keep a Watch\" button — name, date, type (birthday / anniversary / milestone / grief)\n2. Upcoming dates in cards sorted by days remaining\n3. Watch Meter showing where you are in the current year\n4. \"Stop Watching\" to remove with glitch animation\n\nThe secret sauce: grief dates get a subtle danger tint — death anniversaries, loss milestones. Not alarming. Just honest. Some dates carry weight and the app knows it.\n\nUse shadcn components and Lucide icons. Make it look like a high end personal app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Missed 4 birthdays this year. Built something about it.",
+      "caption": "Built a birthday and anniversary tracker that doesn't spam you. One quiet notification at the right time. No algorithm. No upsell. Just a vigil for the people you care about. 8 min on my phone. Link in bio. #buildinpublic #nocode #relationships #mindfulness",
+      "pinned": "Added 23 dates. Realized I'd missed 4 of them this year already. Vigil doesn't judge. It just keeps watch."
     },
     {
       "day": 13,
@@ -147,7 +183,10 @@
       "builder": "v0",
       "why": "Progress visualization + milestones",
       "layout": "Build a mobile first web app called \"Threshold — Goal Tracker\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows your primary goal's progress with a large number and Passage Meter.\n\nCore features:\n1. \"Carve a Threshold\" button — goal name, target value, current value, unit (miles/dollars/books/etc.)\n2. Milestone dots on each goal that lock as they're crossed\n3. Estimated completion date calculated from current pace shown under each goal\n4. \"Abandon\" to delete with glitch animation\n\nThe secret sauce: that estimated completion date. It's either motivating or devastating depending on your pace. The app won't lie to you.\n\nUse shadcn components and Lucide icons. Make it look like a high end productivity app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Three of my goals were already dead. I just hadn't looked.",
+      "caption": "Built a goal tracker that tells you honestly if your goals are dead. Green, yellow, red. No hustle culture. No manifesting. Just whether you're actually moving toward the door. 8 min, iPhone. Link in bio. #buildinpublic #nocode #goals #productivity #lovable",
+      "pinned": "Three of my goals were already red. I hadn't admitted it yet. Threshold made me deal with it."
     },
     {
       "day": 14,
@@ -157,7 +196,10 @@
       "builder": "v0",
       "why": "Map + itinerary cards",
       "layout": "Build a mobile first web app called \"Trace — Travel Itinerary\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows current trip with a Trail Meter (day X of Y) and next destination countdown.\n\nCore features:\n1. \"Mark a Footprint\" button — trip name, destination, dates\n2. Day-by-day events in cards — time, activity, notes\n3. SVG silhouette of the destination country with toxic route dots\n4. \"Erase\" to delete with glitch animation\n\nThe secret sauce: \"Next Stop\" callout in the hero — upcoming destination with a countdown in days. The world is haunted and you're moving through it.\n\nUse shadcn components and Lucide icons. Make it look like a high end travel app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Added 11 countries. Barely remember 6 of them.",
+      "caption": "Built a travel tracker that maps every place I've been and plots the trail. Added 11 countries and realized I barely remember half of them. The footprints last longer than the memory. 8 min on my phone. Link in bio. #buildinpublic #nocode #travel #wanderlust #lovable",
+      "pinned": "The map looked better than I expected. The time I'd spent in each place was nothing like what I remembered."
     },
     {
       "day": 15,
@@ -167,7 +209,10 @@
       "builder": "Lovable",
       "why": "Auth + amortization calc",
       "layout": "Build a mobile first web app called \"Reaper — Debt Payoff Tracker\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows total debt remaining with a Harvest Meter (percentage paid off) and a debt-free date.\n\nCore features:\n1. \"Bind a Debt\" button — name, original amount, remaining balance, APR, monthly payment\n2. High-APR debts glow danger red — the reaper wants those first\n3. Debt-free estimated date calculated below the meter\n4. \"Release\" button when a debt is paid in full\n\nThe secret sauce: a \"Total Interest This Year\" card in danger red with an animated counter ticking up in real time. Watch what the interest costs you every second.\n\nUse shadcn components and Lucide icons. Make it look like a high end fintech app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Your debt compounds while you sleep. Built an app that shows you.",
+      "caption": "Built a debt payoff tracker where your debts are souls to collect. Avalanche method. Watch the daily interest tick up in real time. The number is the horror. 8 min, iPhone. Link in bio. #buildinpublic #nocode #personalfinance #debtfree #lovable",
+      "pinned": "The daily interest counter is the thing. Watching money evaporate in real time broke me into actually paying it down."
     },
     {
       "day": 16,
@@ -177,7 +222,10 @@
       "builder": "Bolt",
       "why": "Animation-heavy, no backend",
       "layout": "Build a mobile first web app called \"Ouija — Decision Oracle\"\nUI/UX: dark mode only. Toxic slime green on deep black. Center of screen is a large SVG planchette over a faded Ouija board alphabet arc with YES / NO / FAREWELL corners.\n\nCore features:\n1. Question input: \"What plagues thee, mortal?\"\n2. \"Channel the Answer\" button — planchette animates 3-4 seconds then lands\n3. 24 possible answers ranging from cryptic to funny to genuinely unsettling — \"BEWARE TUESDAY.\" \"THE OLD WAYS WORK.\" \"ASK NO MORE.\"\n4. Recent channelings in cards with \"Forget\" to wipe with glitch animation\n\nThe secret sauce: the answers themselves. Write them weird. Some should feel like actual warnings.\n\nUse shadcn components and Lucide icons. Make it look like a high end novelty app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Your reaction to the outcome is the actual answer.",
+      "caption": "Built a decision-making app powered by the void. Enter your options, let the spirits choose. It's random. But how you feel about the outcome tells you everything. 7 min on my phone. Link in bio. #buildinpublic #nocode #decisionmaking #mindset #lovable",
+      "pinned": "When you're relieved by what the Ouija picked, you already knew the answer. It just surfaces what you were afraid to admit."
     },
     {
       "day": 17,
@@ -187,7 +235,10 @@
       "builder": "Bolt",
       "why": "Wordle-clone — pure frontend",
       "layout": "Build a mobile first web app called \"Glyph — Daily Rune Puzzle\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Center is a 6×5 word grid — correct position glows toxic green, wrong position glows amber, wrong letter goes dim.\n\nCore features:\n1. 5-letter word, 6 guesses. Word list is horror-themed: GHOST, CRYPT, HAUNT, GHOUL, MOURN, GRAVE, CURSE, SHADE, RAVEN, BONES, BLEED, EMBER, NIGHT\n2. QWERTY keyboard at bottom, color-coded to match\n3. Daily word is date-seeded — same word for everyone on the same day\n4. Streak counter lives in the hero\n\nThe secret sauce: post-win share card generates a toxic emoji grid (🟩⬛🟨) copied to clipboard. \"Share the Haunting.\" The streak is the real game.\n\nUse shadcn components and Lucide icons. Make it look like a high end puzzle app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Wordle but cursed. One shot per day. No hints.",
+      "caption": "Built a daily rune puzzle. One glyph to decode before midnight. No skipping. No hints. The streak is embarrassingly motivating for something this cursed. 8 min, iPhone. Link in bio. #buildinpublic #nocode #mobilegame #wordpuzzle #indiegame",
+      "pinned": "Lost my 12-day streak on day 13. Restarted without thinking twice. The glyph has me."
     },
     {
       "day": 18,
@@ -197,7 +248,10 @@
       "builder": "Bolt",
       "why": "Idle clicker logic, viral hook",
       "layout": "Build a mobile first web app called \"Possessed — Idle Haunted House\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows an \"Ectoplasm\" counter ticking up every second. SVG haunted house silhouette with floating ghost icons.\n\nCore features:\n1. Giant \"HAUNT\" tap button — adds ectoplasm on click with a toxic flash\n2. Ghost roster in cards — each with level, passive ecto/sec rate, and upgrade cost\n3. Locked ghost tiers show as silhouettes until unlocked\n4. Numbers in compact notation: 1.2M, 847K, never enough\n\nThe secret sauce: Prestige system — rebirth resets your ghosts but multiplies the ecto rate permanently. You'll do it again. And again.\n\nUse shadcn components and Lucide icons. Make it look like a high end idle game built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "My haunted house generated dread for 6 hours without me.",
+      "caption": "Built an idle haunted house where your specters work for you while you're gone. Upgrade your ghosts, collect residual dread, watch the horror compound overnight. 8 min on my phone. Link in bio. #buildinpublic #nocode #idlegame #mobilegame #indiegame",
+      "pinned": "Opened it at 3am. My haunted house had been generating dread for 6 hours without me. The ghost of passive income is real."
     },
     {
       "day": 19,
@@ -207,7 +261,11 @@
       "builder": "Replit",
       "why": "AI-generated narrative via API",
       "layout": "Build a mobile first web app called \"Catacomb — Text Adventure\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows the current chamber name in giant glowing font. HP, Torch, and Sanity meters below.\n\nCore features:\n1. 3-5 sentence chamber description generated by an LLM (bleak, terse, evocative — 3-5 lines max)\n2. 3-4 contextual action buttons in UPPERCASE (1-3 words): GO WEST / TAKE THE KEY / DESCEND\n3. HP, Torch, and Sanity meters that shift based on choices\n4. Collapsed inventory drawer showing collected relics\n\nThe secret sauce: the dungeon is infinite — LLM generates each chamber and action buttons dynamically. No two runs are the same.\n\nUse shadcn components, Lucide icons, and OpenAI or Anthropic API. Make it look like a high end game built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Died on floor 4. Made it to floor 9. Still haven't seen the bottom.",
+      "builder_note": "Bolt",
+      "caption": "Built an AI text adventure dungeon crawler where the catacombs are procedurally generated from your inputs. No two runs the same. The depth is not a known quantity. 8 min, iPhone. Link in bio. #buildinpublic #nocode #textadventure #indiegame #aiapp",
+      "pinned": "Died on floor 4 the first time. Made it to floor 9 the second. Still haven't seen the bottom of the catacombs."
     },
     {
       "day": 20,
@@ -217,7 +275,10 @@
       "builder": "v0",
       "why": "Visual game with shadcn cards",
       "layout": "Build a mobile first web app called \"Vestige — Memory Match Game\"\nUI/UX: dark mode only. Toxic slime green on deep black. Center is a 4×6 grid of face-down cards — each back showing a dim ghost icon.\n\nCore features:\n1. 12 unique paranormal symbols to match: ghost, skull, eye, moon, candle, key, raven, scythe, hourglass, hand, cross, flame\n2. Matched pairs glow toxic green and stay revealed\n3. Hero shows match count, moves, and live timer\n4. Decay Meter fills as time passes — lower score is better\n\nThe secret sauce: best-run history below the board. Your record stares at you while you play. \"New Summoning\" resets everything.\n\nUse shadcn components and Lucide icons. Make it look like a high end puzzle game built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Level 5 is where the apparitions start looking the same.",
+      "caption": "Built a memory card game with hand-drawn ghost art. The higher the level, the more the apparitions blur together. Genuinely hard. Genuinely haunting. 8 min on my phone. Link in bio. #buildinpublic #nocode #mobilegame #puzzle #indiegame",
+      "pinned": "Level 5 is where the vestiges start looking identical. That's not a bug. That's the whole thing."
     },
     {
       "day": 21,
@@ -227,7 +288,10 @@
       "builder": "Replit",
       "why": "Realtime backend + chat UI",
       "layout": "Build a mobile first web app called \"Séance — Anonymous Group Chat\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows the active room with a Circle Meter counting down its 24-hour life.\n\nCore features:\n1. \"Open Circle\" button — create a room with a topic prompt\n2. Auto-assigned ghost handles: WRAITH-12, PHANTOM-04, ECHO-09\n3. Scrollable chat feed newest-at-bottom. Input: \"SPEAK TO THE CIRCLE...\"\n4. Present user count and a live pulsing pill in the hero\n\nThe secret sauce: when the timer hits zero, the room and every message in it disappears. Forever. That's not a bug. That's the whole point.\n\nUse shadcn components, Lucide icons, and Supabase Realtime. Make it look like a high end social app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Chat room that disappears at midnight. No history. No receipts.",
+      "caption": "Built an anonymous group chat that dissolves in 24 hours. No accounts. No history. The circle gathers and disappears at midnight, no trace left behind. 8 min, iPhone. Link in bio. #buildinpublic #nocode #privacy #anonymous #socialapp",
+      "pinned": "A room that exists for one day then vanishes. No screenshots that matter. No receipts. The séance ends at midnight."
     },
     {
       "day": 22,
@@ -237,7 +301,10 @@
       "builder": "Replit",
       "why": "DB-backed feed + auth",
       "layout": "Build a mobile first web app called \"Whisper — Anonymous Confessions Feed\"\nUI/UX: dark mode only. Toxic slime green on deep black. Feed of anonymous confessions with auto-assigned handles: ECHO-204, VOID-17.\n\nCore features:\n1. \"Release a Whisper\" button — write modal, 280 char max\n2. Reaction row per confession: Relate / Heard / Heavy / Light (counts only, no labels)\n3. Tab row: NEW · LOUD · NEAR · MINE\n4. Skull icon to flag a confession\n\nThe secret sauce: a rotating featured whisper in the hero cycles every 6 seconds. No usernames, no avatars. Just words.\n\nUse shadcn components, Lucide icons, and Supabase. Make it look like a high end social app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Posted something I'd been sitting on for 2 years. Felt like putting it down.",
+      "caption": "Built an anonymous confessions feed. No names. No accounts. No way to trace it back. Just the things people actually think and never say out loud. 8 min on my phone. Link in bio. #buildinpublic #nocode #privacy #anonymous #socialapp",
+      "pinned": "The first thing I posted was something I'd been sitting on for two years. It felt like putting something heavy down."
     },
     {
       "day": 23,
@@ -247,7 +314,10 @@
       "builder": "Replit",
       "why": "Audio recording + storage",
       "layout": "Build a mobile first web app called \"Echo — Voice Notes Social\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Giant circular record button center-screen — toxic ring, mic icon in the middle.\n\nCore features:\n1. Hold to record up to 60s — waveform visualizer reacts to mic input in real time (toxic green bars)\n2. Release to publish. Feed shows each Echo as a waveform strip + play button + duration\n3. Reaction row: play count / reverberate / echo back\n4. Skull icon to mute an echo from your feed\n\nThe secret sauce: your voice, anonymous. Auto-generated handles. No text, no faces. Just voices in the void. The waveform is the only identity you get.\n\nUse shadcn components, Lucide icons, MediaRecorder API, and Supabase Storage. Make it look like a high end social app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Voice only. No faces. Somehow more honest than everything else.",
+      "caption": "Built a voice notes social app. No video. No faces. Just voices speaking into the void. Anonymous audio posts that fade after 48 hours. 8 min, iPhone. Link in bio. #buildinpublic #nocode #socialapp #voiceapp #audio",
+      "pinned": "Text posts perform. Voice posts connect. The voice you can't see is somehow more honest than the face you can."
     },
     {
       "day": 24,
@@ -257,7 +327,10 @@
       "builder": "v0",
       "why": "Image grid + upload, design-driven",
       "layout": "Build a mobile first web app called \"Apparition — Photo Journal\"\nUI/UX: dark mode only. Toxic slime green on deep black. Landing is a 3-column masonry grid — hover reveals a dim toxic date overlay on each photo.\n\nCore features:\n1. \"Capture a Vision\" button — triggers camera or file input\n2. Filter pills above the grid: ALL · TODAY · WEEK · MONTH · YEAR\n3. Click any photo to open full detail view with date, caption, and \"Banish\" button\n4. Memory Meter showing progress toward an annual photo goal (365 photos)\n\nThe secret sauce: streak counter — consecutive days you've captured at least one photo. Break the streak and it shows.\n\nUse shadcn components and Lucide icons. Make it look like a high end photography app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Photos that delete after 30 days. You'll only miss about 3 of them.",
+      "caption": "Built a photo journal that only keeps the last 30 days. No permanent archive. The apparitions fade. The ones worth keeping, you remember. The rest disappear like they should. 8 min on my phone. Link in bio. #buildinpublic #nocode #photojournaling #minimalism #lovable",
+      "pinned": "Watched a month of photos dissolve. Only missed about 3 of them. The rest were already gone from memory anyway."
     },
     {
       "day": 25,
@@ -267,7 +340,11 @@
       "builder": "Replit",
       "why": "LLM API + card draw logic",
       "layout": "Build a mobile first web app called \"Arcana — AI Tarot Reader\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Center shows tarot card slots that flip with a toxic flash as cards are drawn.\n\nCore features:\n1. Question input: \"WHAT TROUBLES THEE?\"\n2. Spread selector: SINGLE DRAW · 3-CARD (Past/Present/Future) · CELTIC CROSS\n3. \"Draw the Cards\" button — cards flip one by one, each with a toxic flash\n4. LLM generates a 4-6 line reading based on cards drawn and the question asked\n\nThe secret sauce: every reading ends with one UPPERCASE action directive on its own line. \"SIT WITH THE GRIEF.\" or \"WALK AWAY TODAY.\" No soft landings.\n\nUse shadcn components, Lucide icons, and OpenAI or Anthropic API. Make it look like a high end mystical app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "AI pulled The Tower on my first reading. It was correct.",
+      "builder_note": "Bolt",
+      "caption": "Built an AI tarot reader that doesn't sugarcoat the cards. Real meanings. Direct interpretation. No 'trust the journey' energy. The cards know what they know. 8 min, iPhone. Link in bio. #buildinpublic #nocode #aiapp #generativeai #tarot",
+      "pinned": "The AI pulled The Tower on my first reading. It was correct. I'm choosing not to elaborate."
     },
     {
       "day": 26,
@@ -277,7 +354,11 @@
       "builder": "Replit",
       "why": "LLM + zodiac + daily caching",
       "layout": "Build a mobile first web app called \"Augur — AI Daily Horoscope\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows your zodiac glyph large with today's Clarity Meter below it.\n\nCore features:\n1. Zodiac sign picker — 12 glyphs in a collapsed sheet, your sign highlighted toxic\n2. \"Read the Omen\" button — LLM generates a 5-7 line reading, Bukowski-meets-horoscope tone, no platitudes\n3. Three verdict chips at the end: LOVE: __ / WORK: __ / MONEY: __\n4. The omen locks after you read it — countdown shows when the next one unlocks\n\nThe secret sauce: the lock. One reading per day. Come back tomorrow. That constraint makes every word matter more.\n\nUse shadcn components, Lucide icons, and OpenAI or Anthropic API. Make it look like a high end mystical app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "One omen. One day. No refresh button. The augur has spoken.",
+      "builder_note": "Bolt",
+      "caption": "Built a daily AI horoscope that reads more like a warning than an affirmation. One reading per day. No refreshing for a better omen. The augur has spoken and it does not repeat itself. 8 min on my phone. Link in bio. #buildinpublic #nocode #aiapp #generativeai #astrology",
+      "pinned": "You get one omen per day. There is no refresh button. The reading stands regardless of whether you like it."
     },
     {
       "day": 27,
@@ -287,7 +368,11 @@
       "builder": "Replit",
       "why": "LLM streaming + style controls",
       "layout": "Build a mobile first web app called \"Haunting — AI Ghost Story Generator\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Story title renders huge in glowing font before the body starts streaming.\n\nCore features:\n1. Setting selector: Victorian Manor / Midwest Farmhouse / Deep Woods / Coastal Lighthouse / Apartment 4B / Desert Motel\n2. Tone selector: Slow Dread / Cosmic Horror / Folk Horror / Domestic Uncanny / Quiet Grief\n3. Length: Short (300w) / Medium (800w) / Long (1500w)\n4. \"Summon the Tale\" button — title generates first in giant glowing font, then body streams word by word with a blinking cursor\n\nThe secret sauce: the streaming. Watch the words appear like something is writing it for you in real time.\n\nUse shadcn components, Lucide icons, and a streaming LLM API. Make it look like a high end creative app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Input: rural Maine, old house, November. Output: not sleeping.",
+      "builder_note": "Bolt",
+      "caption": "Built an AI ghost story generator that uses your actual location, time of year, and fears as source material. What it comes up with is uncomfortably personal. 8 min, iPhone. Link in bio. #buildinpublic #nocode #aiapp #generativeai #horror",
+      "pinned": "Input: rural Maine, old house, late November. Output: I'm not sleeping this week."
     },
     {
       "day": 28,
@@ -297,7 +382,11 @@
       "builder": "Replit",
       "why": "LLM API + journal + auth",
       "layout": "Build a mobile first web app called \"Medium — AI Dream Interpreter\"\nUI/UX: dark mode only. Toxic slime green on deep black. Hero shows your most recent dream's extracted symbols as glowing pill chips.\n\nCore features:\n1. Multi-line dream description input + mood-on-waking selector (HEAVY / UNSETTLED / LIGHT / NEUTRAL / BLISSFUL)\n2. \"Channel Last Night\" button — LLM returns a 4-6 line Jungian-style interpretation\n3. Extracted symbols shown as pill chips and tracked across all entries\n4. Recurring symbols list showing frequency and brief meaning over time\n\nThe secret sauce: patterns surface the longer you use it. WATER appeared 12 times. TEETH appeared 6 times. The more you log, the more it knows.\n\nUse shadcn components, Lucide icons, and OpenAI or Anthropic API. Make it look like a high end wellness app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Same dream three times. AI gave the same reading every time.",
+      "builder_note": "Bolt",
+      "caption": "Built an AI dream interpreter that actually digs into symbolism, not just surface pattern matching. Log the dream, the Medium channels the meaning. Some of it hits uncomfortably close. 8 min on my phone. Link in bio. #buildinpublic #nocode #aiapp #generativeai #dreamanalysis",
+      "pinned": "The recurring dream with the empty house showed up three times this month. The interpretation was the same every time. I think I need to deal with it."
     },
     {
       "day": 29,
@@ -307,7 +396,10 @@
       "builder": "Bolt",
       "why": "Phone sensors + audio, viral",
       "layout": "Build a mobile first web app called \"Geist — Ghost Detector\"\nUI/UX: dark mode only. Deep blacks and toxic slime green. Hero shows a live EMF field value bouncing in real time from the device accelerometer and gyroscope jitter.\n\nCore features:\n1. SVG semicircular gauge with a live-sweeping needle — zones: CALM / ANOMALY / MANIFESTATION\n2. \"EVP Mode\" toggle — plays synthesized whispers via Web Audio (filtered white noise + low sine warbles)\n3. 8×8 cold-spot grid with occasional random cell flashes\n4. \"Log Anomaly\" button. Skull icon to debunk and delete an entry\n\nThe secret sauce: it's 100% fake. Add a small muted disclaimer at the bottom: \"FOR ENTERTAINMENT ONLY.\" Make it as unsettling as possible anyway.\n\nUse shadcn components, Lucide icons, DeviceMotion API, and Web Audio API. Make it look like a high end paranormal app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "Fake EMF detector. Real sensors. Do not use in old buildings alone.",
+      "caption": "Built a fake EMF ghost detector using real phone sensor data. Legitimately unsettling at 2am in an old house. The readings are fake. The dread is real. 8 min, iPhone. Link in bio. #buildinpublic #nocode #haunted #ghosthunting #partytrick",
+      "pinned": "It's fake. It uses real sensors. The numbers still make you uncomfortable in the right environment. Do not use in old buildings alone."
     },
     {
       "day": 30,
@@ -317,7 +409,11 @@
       "builder": "Bolt",
       "why": "Visual generator + share/export",
       "layout": "Build a mobile first web app called \"Requiem — Epitaph Generator\"\nUI/UX: dark mode only. Toxic slime green on deep black. Center of the screen is a live SVG tombstone preview — rounded top, subtle crack details, symbol slot at the bottom.\n\nCore features:\n1. Inputs: name, birth year, death year (auto-fills current year +80), tone selector\n2. Tone options: Heroic / Funny / Poetic / Bitter / Loving / Absurd / Brutal Honest\n3. Optional symbol: ghost / skull / cross / heart / infinity\n4. \"Forge the Stone\" generates a 3-4 line epitaph via LLM, then: Share / Download PNG / Copy Text\n\nThe secret sauce: the \"Brutal Honest\" tone. The LLM writes the epitaph you'd actually deserve. End the campaign right.\n\nUse shadcn components, Lucide icons, html2canvas, and OpenAI or Anthropic API. Make it look like a high end creative app built in 2039.",
-      "status": "pending"
+      "status": "pending",
+      "hook": "30 apps. Day 30. Built something that writes your goodbye.",
+      "builder_note": "Bolt",
+      "caption": "Day 30. Built a tombstone and epitaph generator. Write your own goodbye before someone else writes it wrong. 30 apps in 30 days. Started with a subscription tracker. Ended writing my own epitaph. Link in bio. #buildinpublic #nocode #aiapp #30apps30days #generativeai",
+      "pinned": "30 days. 30 apps. Started tracking subscriptions, ended writing my own epitaph. The arc of this challenge was always going to end here."
     }
   ],
   "builders": [
